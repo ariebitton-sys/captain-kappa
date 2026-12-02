@@ -682,24 +682,40 @@ function submitLead(){
 }
 const CLEVELAND_IMG='https://commons.wikimedia.org/wiki/Special:FilePath/Cleveland_skyline_from_Edgewater_Park,_May_2025.jpg?width=900';
 
+/* kw: regexes matched against the text. Hebrew writers (and the model) spell the same name with a space,
+   a hyphen or a maqaf (־), so the patterns accept all three. */
 const FUNDS={
-  multi:{name:'קרן מולטי סינגל',icon:'🏘',ret:13,years:5,risk:'בינונית',min:'$100,000',reinvest:true,fixed:false,cashYield:6.5,apprec:6.5,kw:['מולטי סינגל','מולטי-סינגל','multi single']},
-  brick:{name:'Kappa Brick Capital',icon:'🏢',ret:13,years:5,risk:'בינונית',min:'$100,000',reinvest:true,fixed:false,cashYield:6.5,apprec:6.5,kw:['בריק','brick','קפיטל']},
-  flip:{name:'השקעות טווח קצר (פליפים)',icon:'🔨',ret:18,years:2,risk:'גבוהה',min:'$100,000',reinvest:false,fixed:false,kw:['פליפ','פליפים','טווח קצר','השבחה']},
-  loan:{name:'הלוואות מגובות נדל"ן',icon:'🛡',ret:8,years:3,risk:'נמוכה',min:'$100,000',reinvest:false,fixed:true,kw:['הלוואה','הלוואות','ריבית מובטחת','מגובות נדל']}
+  multi:{name:'קרן מולטי סינגל',icon:'🏘',ret:13,years:5,risk:'בינונית',min:'$100,000',reinvest:true,fixed:false,cashYield:6.5,apprec:6.5,
+    kw:[/מולטי[\s\-־–]?סינגל/,/multi[\s\-]?single/i]},
+  brick:{name:'Kappa Brick Capital',icon:'🏢',ret:13,years:5,risk:'בינונית',min:'$50,000',reinvest:true,fixed:false,cashYield:6.5,apprec:6.5,
+    kw:[/בריק/,/brick/i,/מגוון אסטרטגיות/,/תיק השקעות מגוון/]},
+  flip:{name:'השקעות טווח קצר (פליפים)',icon:'🔨',ret:18,years:2,risk:'גבוהה',min:'$100,000',reinvest:false,fixed:false,
+    kw:[/פליפ/,/flip/i,/השבחה ומכירה/,/מסלול ההשבחה/,/השקעות? (?:ה|ל)?טווח (?:ה)?קצר/]},
+  loan:{name:'הלוואות מגובות נדל"ן',icon:'🛡',ret:8,years:3,risk:'נמוכה',min:'$100,000',reinvest:false,fixed:true,
+    kw:[/הלווא(?:ה|ות) ה?מגוב/,/מגוב\S* (?:ב|ה)?נדל/,/flat\s?8/i,/פל[או]?ט 8/]}
 };
+/* In the user's own question a bare "הלוואה" means the loan track — unless it is about a mortgage or leverage on the properties. */
+const Q_LOAN_RE=/הלווא/, NOT_LOAN_TRACK_RE=/מסחרית|משכנת|מינוף/;
 
 const TOPICS=[
-  {kw:['תשואה','תשואות','רווח'],icon:'📈',title:'תשואות'},
-  {kw:['מס','מיסוי','k-1','k1'],icon:'💰',title:'מיסוי'},
-  {kw:['ביטחון','ביטחונות','בטוח'],icon:'🛡',title:'ביטחונות'},
-  {kw:['יציאה','לצאת','מימוש','נזיל'],icon:'🚪',title:'יציאה מהשקעה'},
-  {kw:['קליבלנד','יוקליד','אוהיו'],icon:'🏙',title:'שוק קליבלנד',img:true},
-  {kw:['צוות','מי זאת','מייסד','עופר','אריה'],icon:'👥',title:'על קאפה'},
-  {kw:['המלצ','עדויות','סרטון'],icon:'🎥',title:'המלצות משקיעים'},
-  {kw:['תהליך','שלבים','מצטרפ','הצטרפ'],icon:'🗺',title:'תהליך ההשקעה',timeline:true},
-  {kw:['מסלול','קרן','השקעה'],icon:'🏘',title:'מסלולי השקעה'}
+  {kw:/תשוא|רווח/,icon:'📈',title:'תשואות'},
+  {kw:/מיסוי|מסים|מיסים|(?:^|[^א-ת])[הובלש]?מס(?![א-ת])|k-?1|irs|itin|firpta|רואה חשבון/i,icon:'💰',title:'מיסוי'},
+  {kw:/ביטחון|בטוח|מה מגן/,icon:'🛡',title:'ביטחונות'},
+  {kw:/יציאה|לצאת|מימוש|לממש|נזיל/,icon:'🚪',title:'יציאה מהשקעה'},
+  {kw:/צוות|מי זאת|מי זו|מי עומד|מי מנהל|מייסד|עופר|אריה|הניסיון של/,icon:'👥',title:'על קאפה',qOnly:true}, /* answers name the team and Ofer in every referral line */
+  {kw:/קליבלנד|יוקליד|אוהיו/,icon:'🏙',title:'שוק קליבלנד',img:true},
+  {kw:/המלצ|עדויות|עדות|סרטון/,icon:'🎥',title:'המלצות משקיעים'},
+  {kw:/תהליך|שלבים|מצטרפ|הצטרפ|איך מתחילים/,icon:'🗺',title:'תהליך ההשקעה',timeline:true,qOnly:true},
+  {kw:/מסלול|קרן|השקעה/,icon:'🏘',title:'מסלולי השקעה'}
 ];
+/* Topics whose answers never get a fund card or table. */
+const NO_FUND_TOPICS={'על קאפה':1,'המלצות משקיעים':1,'תהליך ההשקעה':1,'מיסוי':1};
+/* "what is X in each track" → the full comparison table. */
+const OVERVIEW_RE=/(בכל מסלול|כל המסלולים|כל מסלול|בין המסלולים|אילו מסלולים|אילו מסלולי|מסלולי ההשקעה|מה המסלולים|כלל המסלולים|כל הקרנות)/;
+/* The question is about tracks or returns in general → the tracks named in the answer may be shown. */
+const TRACKISH_RE=/מסלול|תשוא/;
+/* Answers that carry no information from the knowledge base: no cards, no "source" line. */
+const FALLBACK_RE=/^\s*(אין לי מידע|אין לי נתונים|יש כרגע עיכוב|נתקלנו בבעיית|מצטער, לא הצלחתי)/;
 
 const FOLLOWUPS={
   'תשואות':['מה רמות הסיכון בכל מסלול?','השווה בין כל המסלולים','איזה מסלול מאפשר ריבית דריבית?','מה ההבדל בין תשואה מובטחת לצפויה?'],
@@ -715,8 +731,6 @@ const FOLLOWUPS={
 };
 
 const INTENT_RE=/(רוצה להשקיע|מעוניין|מעוניינת|איך מצטרפ|להצטרף|בוא נתקדם|רוצה להתחיל)/;
-const COMPARE_RE=/(השוו|השווה|הבדל|לעומת|מול |בין המסלולים|כל המסלולים)/;
-const GENERAL_COMPARE_RE=/(בין המסלולים|כל המסלולים|כל הקרנות|כלל המסלולים)/;
 
 /* ================= NAVIGATION ================= */
 function showScreen(name){
@@ -774,15 +788,37 @@ function addUserMsg(text){
   document.getElementById('chatInner').appendChild(n);scrollBottom();
 }
 
-function detectTopic(userQ,answer){
-  const t=(userQ+' '+answer).toLowerCase();
-  for(const topic of TOPICS){if(topic.kw.some(k=>t.includes(k)))return topic;}
-  return {icon:'🧭',title:'קפטן קאפה'};
+function topicOf(text,isAnswer){
+  for(const topic of TOPICS){if(isAnswer&&topic.qOnly)continue;if(topic.kw.test(text))return topic;}
+  return null;
 }
-function detectFunds(text){
-  const t=text.toLowerCase();const found=[];
-  for(const key in FUNDS){if(FUNDS[key].kw.some(k=>t.includes(k)))found.push(key);}
+/* The question decides the topic; the answer is only a fallback (answers mention Cleveland, Ofer, returns… in passing). */
+function detectTopic(userQ,answer){
+  return topicOf(userQ)||topicOf(answer,true)||{icon:'🧭',title:'קפטן קאפה'};
+}
+function detectFunds(text,isQuestion){
+  const found=[];
+  for(const key in FUNDS){if(FUNDS[key].kw.some(re=>re.test(text)))found.push(key);}
+  if(isQuestion&&!found.includes('loan')&&Q_LOAN_RE.test(text)&&!NOT_LOAN_TRACK_RE.test(text))found.push('loan');
   return found;
+}
+/* Which fund card(s) to attach to an answer.
+   Returns {table:[keys]} for a comparison table, {card:key} for one card, or {} for none.
+   Cards follow what the user asked: a track named in the question, or a general question about tracks/returns.
+   A track the answer merely mentions in passing (e.g. "commercial loan" in an answer about leverage) gets no card. */
+function pickFunds(userQ,answer){
+  if(FALLBACK_RE.test(answer))return {};
+  const qTopic=topicOf(userQ);
+  if(qTopic&&NO_FUND_TOPICS[qTopic.title])return {};
+  if(OVERVIEW_RE.test(userQ))return {table:sortByPriority(Object.keys(FUNDS))};
+  const qF=sortByPriority(detectFunds(userQ,true));
+  if(qF.length>=2)return {table:qF};
+  if(qF.length===1)return {card:qF[0]};
+  if(!TRACKISH_RE.test(userQ))return {};
+  const aF=sortByPriority(detectFunds(answer,false));
+  if(aF.length>=2)return {table:aF};
+  if(aF.length===1)return {card:aF[0]};
+  return {};
 }
 function linkify(text){
   return text
@@ -837,21 +873,20 @@ function addAgentAnswer(userQ,answer,liveNode){
   const body=document.getElementById('chatBody');
   const keepScroll=body.scrollTop;
   const topic=detectTopic(userQ,answer);
-  let funds = (topic.title==='על קאפה') ? [] : sortByPriority(detectFunds(userQ+' '+answer));
-  const isCompare=COMPARE_RE.test(userQ)||funds.length>=2;
-  if(isCompare && (GENERAL_COMPARE_RE.test(userQ) || funds.length<2)) funds=sortByPriority(Object.keys(FUNDS));
+  const isFallback=FALLBACK_RE.test(answer);
+  const pick=pickFunds(userQ,answer);
 
   let inner='';
-  if(isCompare&&funds.length>=2) inner+=compareTableHTML(funds);
-  else if(funds.length===1) inner+=`<div style="margin:14px 20px 0;font-size:12px;font-weight:600;color:var(--gray)">📌 לדוגמה, כך נראית אפשרות השקעה:</div>`+fundCardHTML(funds[0]);
-  if(topic.timeline) inner+=timelineHTML();
-  if(topic.img) inner+=cityImgHTML();
+  if(pick.table) inner+=compareTableHTML(pick.table);
+  else if(pick.card) inner+=`<div style="margin:14px 20px 0;font-size:12px;font-weight:600;color:var(--gray)">📌 לדוגמה, כך נראית אפשרות השקעה:</div>`+fundCardHTML(pick.card);
+  if(!isFallback&&topic.timeline) inner+=timelineHTML();
+  if(!isFallback&&topic.img) inner+=cityImgHTML();
 
   const card=el(`<div class="agent-card">
     <div class="ac-head"><div class="ac-icon">🧭</div><div class="ac-title">Captain Kappa · Real Estate Investments</div></div>
     <div class="ac-body">${linkify(escapeHTML(answer))}</div>
     ${inner}
-    <div class="ac-src">📚 מקור: מאגר הידע הרשמי של קאפה</div>
+    ${isFallback?'':'<div class="ac-src">📚 מקור: מאגר הידע הרשמי של קאפה</div>'}
   </div>`);
   if(replacing){card.style.animation='none';liveNode.replaceWith(card);}
   else document.getElementById('chatInner').appendChild(card);
@@ -919,7 +954,7 @@ async function readReply(res,onDelta,onDone){
   }
   const reader=res.body.getReader();
   const dec=new TextDecoder();
-  let buf='',raw='',text='',streaming=false;
+  let buf='',raw='',text='',streaming=false,streamErr=null;
   const handleLine=line=>{
     if(!line)return;
     let c;try{c=JSON.parse(line);}catch(e){return;}
@@ -927,7 +962,9 @@ async function readReply(res,onDelta,onDone){
     streaming=true;
     if(c.type==='item'&&typeof c.content==='string'&&c.content){text+=c.content;if(!finished)onDelta(text);}
     else if(c.type==='end'&&text.trim())done(text,null);
-    else if(c.type==='error')done(text.trim()?text:null,text.trim()?null:new Error(c.content||'stream error'));
+    /* An error chunk usually comes from a tool step (e.g. a rate-limited knowledge-base search) while the agent
+       carries on and still answers. Remember it and keep reading; it only counts if the stream ends with no answer. */
+    else if(c.type==='error'&&!streamErr)streamErr=new Error(c.content||'stream error');
   };
   try{
     for(;;){
@@ -947,7 +984,7 @@ async function readReply(res,onDelta,onDone){
     }
     return;
   }
-  if(streaming){done(text,null);return;}
+  if(streaming){if(text.trim())done(text,null);else done(null,streamErr||new Error('empty stream'));return;}
   /* not a stream → classic single JSON response */
   try{done(pickReply(JSON.parse(raw))||'',null);}catch(e){done(null,e);}
 }
