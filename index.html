@@ -36,6 +36,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
+  [hidden]{display:none !important}
   :root{
     --navy:#1B2A4A;--navy-light:#2A3D63;
     --teal:#12797C;--teal-dark:#0F6265;--teal-light:#E8F7F7;
@@ -191,8 +192,9 @@
   .cookie-txt{font-size:13px;color:var(--gray);line-height:1.6;flex:1;min-width:240px}
   .cookie-txt a{color:var(--teal-dark)}
   .cookie-btns{display:flex;gap:8px;flex-shrink:0}
-  .cookie-btn{padding:9px 20px;border-radius:9px;font-size:13px;font-family:inherit;cursor:pointer;border:1px solid var(--border);background:#fff;color:var(--gray)}
-  .cookie-btn.primary{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:600}
+  /* both choices get the same size and weight — no nudging toward "accept" */
+  .cookie-btn{min-width:118px;padding:9px 20px;border-radius:9px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;border:1.5px solid var(--navy);background:#fff;color:var(--navy)}
+  .cookie-btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
   .a11y-fab{position:fixed;bottom:16px;inline-start:16px;left:16px;width:46px;height:46px;border-radius:50%;background:var(--teal);color:#fff;border:none;cursor:pointer;font-size:22px;z-index:250;box-shadow:0 3px 12px rgba(0,0,0,.2)}
   .a11y-panel{position:fixed;bottom:70px;left:16px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.15);padding:12px;z-index:260;display:none;min-width:200px}
   .a11y-panel.show{display:block}
@@ -246,7 +248,7 @@
   .ask-captain{display:block;margin:0 auto;background:var(--navy);color:#fff;border:none;border-radius:14px;padding:15px 30px;font-size:15px;font-weight:700;transition:all .2s}
   .ask-captain:hover{background:var(--navy-light);transform:translateY(-2px);box-shadow:var(--shadow-md)}
 
-  /* ===== LEAD GATE ===== */
+  /* ===== DIALOGS (privacy form, accessibility statement) ===== */
   .gate-overlay{position:fixed;inset:0;background:rgba(27,42,74,.55);backdrop-filter:blur(4px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
   .gate-overlay.show{display:flex;animation:screenIn .3s ease}
   .gate-card{background:var(--white);border-radius:22px;max-width:420px;width:100%;box-shadow:var(--shadow-lg);overflow:hidden}
@@ -259,12 +261,12 @@
   .gate-fld label{display:block;font-size:13px;font-weight:600;color:var(--gray);margin-bottom:6px}
   .gate-fld input{width:100%;border:1.5px solid var(--border);border-radius:12px;padding:12px 15px;font-size:15px;font-family:'Heebo',sans-serif;color:var(--navy);outline:none;direction:rtl}
   .gate-fld input:focus{border-color:var(--teal)}
-  .gate-fld input.err{border-color:#E05555}
-  .gate-consent{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--gray);line-height:1.55;margin:16px 0;cursor:pointer}
-  .gate-consent input{width:17px;height:17px;accent-color:var(--teal);margin-top:1px;flex-shrink:0}
   .gate-btn{width:100%;background:var(--teal);color:#fff;border:none;border-radius:13px;padding:14px;font-size:15px;font-weight:700;transition:all .2s}
   .gate-btn:hover{background:var(--teal-dark)}
-  .gate-err{color:#E05555;font-size:12px;text-align:center;margin-top:10px;min-height:16px}
+
+  /* ===== PRIVACY NOTICE UNDER THE MAIN INPUT (replaces the old registration gate) ===== */
+  .input-notice{max-width:600px;margin:-32px auto 36px;font-size:12px;line-height:1.6;color:var(--gray)}
+  .input-notice a{color:var(--teal-dark);text-decoration:underline}
 
   /* ===== RESPONSIVE ===== */
   @media(max-width:860px){.topics-grid{grid-template-columns:repeat(2,1fr)}.calc-grid{grid-template-columns:1fr}}
@@ -303,37 +305,40 @@
         <input class="main-input" id="mainInput" aria-label="שאל את קפטן קאפה" placeholder="מה תרצה לדעת?" onkeydown="if(event.key==='Enter')startChat()">
         <button class="main-send" onclick="startChat()" aria-label="שלח שאלה והתחל שיחה"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
       </div>
+      <p class="input-notice">השימוש בקפטן קאפה הוא מרצון. השאלות שלך נשמרות ומעובדות באמצעות מערכות בינה מלאכותית ותשתיות ענן, לרבות ספקים מחוץ לישראל, כדי לענות לך ולשפר את השירות. מומלץ לא לשתף בשיחה מידע אישי רגיש.
+        <a href="https://www.kapparealestate.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%94%D7%90%D7%AA%D7%A8-%D7%95%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%94%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA/" target="_blank" rel="noopener">מדיניות פרטיות</a></p>
     </div>
 
     <div class="section-label">נושאים מרכזיים</div>
     <div class="topics-grid">
-      <button class="topic-card" onclick="askFromLanding('ספר לי על מסלולי ההשקעה של קאפה')"><span class="t-icon">🏘</span><span class="t-name">מסלולי השקעה</span></button>
-      <button class="topic-card" onclick="askFromLanding('מהן התשואות הצפויות בהשקעה עם קאפה?')"><span class="t-icon">📈</span><span class="t-name">תשואות צפויות</span></button>
-      <button class="topic-card" onclick="askFromLanding('אילו ביטחונות יש לי כמשקיע?')"><span class="t-icon">🛡</span><span class="t-name">ביטחונות</span></button>
-      <button class="topic-card" onclick="askFromLanding('איך עובד המיסוי למשקיע ישראלי?')"><span class="t-icon">💰</span><span class="t-name">מיסוי</span></button>
-      <button class="topic-card" onclick="askFromLanding('איך אפשר לצאת מההשקעה?')"><span class="t-icon">🚪</span><span class="t-name">יציאה מהשקעה</span></button>
-      <button class="topic-card" onclick="askFromLanding('למה קאפה משקיעה דווקא בקליבלנד?')"><span class="t-icon">🏙</span><span class="t-name">שוק קליבלנד</span></button>
-      <button class="topic-card" onclick="askFromLanding('מי זאת חברת קאפה ומי הצוות?')"><span class="t-icon">👥</span><span class="t-name">על קאפה</span></button>
+      <button class="topic-card" onclick="askFromLanding('ספר לי על מסלולי ההשקעה של קאפה','topic_card')"><span class="t-icon">🏘</span><span class="t-name">מסלולי השקעה</span></button>
+      <button class="topic-card" onclick="askFromLanding('מהן התשואות הצפויות בהשקעה עם קאפה?','topic_card')"><span class="t-icon">📈</span><span class="t-name">תשואות צפויות</span></button>
+      <button class="topic-card" onclick="askFromLanding('אילו ביטחונות יש לי כמשקיע?','topic_card')"><span class="t-icon">🛡</span><span class="t-name">ביטחונות</span></button>
+      <button class="topic-card" onclick="askFromLanding('איך עובד המיסוי למשקיע ישראלי?','topic_card')"><span class="t-icon">💰</span><span class="t-name">מיסוי</span></button>
+      <button class="topic-card" onclick="askFromLanding('איך אפשר לצאת מההשקעה?','topic_card')"><span class="t-icon">🚪</span><span class="t-name">יציאה מהשקעה</span></button>
+      <button class="topic-card" onclick="askFromLanding('למה קאפה משקיעה דווקא בקליבלנד?','topic_card')"><span class="t-icon">🏙</span><span class="t-name">שוק קליבלנד</span></button>
+      <button class="topic-card" onclick="askFromLanding('מי זאת חברת קאפה ומי הצוות?','topic_card')"><span class="t-icon">👥</span><span class="t-name">על קאפה</span></button>
       <button class="topic-card" onclick="showContactCTA()"><span class="t-icon">📞</span><span class="t-name">תיאום שיחה</span></button>
     </div>
 
     <div class="section-label">שאלות פופולריות</div>
     <div class="sq-list">
-      <button class="sq-item" onclick="askFromLanding('מה התשואה השנתית הצפויה?')">מה התשואה השנתית הצפויה? <span class="arrow">←</span></button>
-      <button class="sq-item" onclick="askFromLanding('למה קאפה משקיעה דווקא בקליבלנד?')">למה קאפה משקיעה דווקא בקליבלנד? <span class="arrow">←</span></button>
-      <button class="sq-item" onclick="askFromLanding('איך אפשר לצאת מההשקעה?')">איך אפשר לצאת מההשקעה? <span class="arrow">←</span></button>
-      <button class="sq-item" onclick="askFromLanding('אילו מיסים משלם משקיע ישראלי?')">אילו מיסים משלם משקיע ישראלי? <span class="arrow">←</span></button>
-      <button class="sq-item" onclick="askFromLanding('איך עובד מסלול מולטי סינגל?')">איך עובד מסלול מולטי סינגל? <span class="arrow">←</span></button>
-      <button class="sq-item" onclick="askFromLanding('מה הסכום המינימלי להשקעה?')">מה הסכום המינימלי להשקעה? <span class="arrow">←</span></button>
+      <button class="sq-item" onclick="askFromLanding('מה התשואה השנתית הצפויה?','popular_question')">מה התשואה השנתית הצפויה? <span class="arrow">←</span></button>
+      <button class="sq-item" onclick="askFromLanding('למה קאפה משקיעה דווקא בקליבלנד?','popular_question')">למה קאפה משקיעה דווקא בקליבלנד? <span class="arrow">←</span></button>
+      <button class="sq-item" onclick="askFromLanding('איך אפשר לצאת מההשקעה?','popular_question')">איך אפשר לצאת מההשקעה? <span class="arrow">←</span></button>
+      <button class="sq-item" onclick="askFromLanding('אילו מיסים משלם משקיע ישראלי?','popular_question')">אילו מיסים משלם משקיע ישראלי? <span class="arrow">←</span></button>
+      <button class="sq-item" onclick="askFromLanding('איך עובד מסלול מולטי סינגל?','popular_question')">איך עובד מסלול מולטי סינגל? <span class="arrow">←</span></button>
+      <button class="sq-item" onclick="askFromLanding('מה הסכום המינימלי להשקעה?','popular_question')">מה הסכום המינימלי להשקעה? <span class="arrow">←</span></button>
     </div>
 
     <div class="landing-footer">
       Kappa Real Estate Investments
-      · <a href="mailto:ofer@kappainv.com">צור קשר</a>
+      · <a href="mailto:ofer@kappainv.com" data-cta="email_footer">צור קשר</a>
       · <a href="https://www.kapparealestate.co.il/%D7%A1%D7%A8%D7%98%D7%95%D7%A0%D7%99-%D7%94%D7%93%D7%A8%D7%9B%D7%94/" target="_blank" rel="noopener">המלצות משקיעים</a>
       <br>
       <a href="https://www.kapparealestate.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%94%D7%90%D7%AA%D7%A8-%D7%95%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%94%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA/" target="_blank" rel="noopener">תקנון ומדיניות פרטיות</a>
       · <a href="#" onclick="openPrivacyForm();return false;">מימוש זכויות פרטיות</a>
+      · <a href="#" onclick="openCookieSettings();return false;">הגדרות עוגיות</a>
       · <a href="#" onclick="openA11yStatement();return false;">הצהרת נגישות</a>
     </div>
   </div>
@@ -352,9 +357,10 @@
         <textarea id="chatInput" rows="1" aria-label="הקלד/י את שאלתך" placeholder="שאל את קפטן קאפה כל שאלה..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}" oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,110)+'px'"></textarea>
       </div>
     </div>
-    <div class="ai-transparency-note">🤖 התשובות נוצרות באמצעות מערכת בינה מלאכותית
+    <div class="ai-transparency-note">🤖 התשובות נוצרות באמצעות מערכת בינה מלאכותית · השיחה נשמרת לצורך מתן השירות ושיפורו
       · <a href="https://www.kapparealestate.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%94%D7%90%D7%AA%D7%A8-%D7%95%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%94%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA/" target="_blank" rel="noopener" style="color:var(--teal-dark)">מדיניות פרטיות</a>
       · <a href="#" onclick="openPrivacyForm();return false;" style="color:var(--teal-dark)">מימוש זכויות</a>
+      · <a href="#" onclick="openCookieSettings();return false;" style="color:var(--teal-dark)">הגדרות עוגיות</a>
     </div>
   </div>
 </div>
@@ -376,7 +382,7 @@
         <div class="fund-opts" id="fundOpts"></div>
         <div id="reinvestWrap" style="margin-top:16px;display:none">
           <label style="display:flex;align-items:center;gap:9px;cursor:pointer;background:var(--teal-light);border-radius:12px;padding:12px 14px;font-size:13px;font-weight:600;color:var(--teal-dark)">
-            <input type="checkbox" id="reinvestChk" onchange="calc()" style="width:18px;height:18px;accent-color:var(--teal)">
+            <input type="checkbox" id="reinvestChk" onchange="calc();track('calc_reinvest_toggle',{on:this.checked})" style="width:18px;height:18px;accent-color:var(--teal)">
             השקע מחדש את התקבולים הרבעוניים (ריבית דריבית)
           </label>
           <div style="font-size:11.5px;color:var(--gray);padding:6px 4px 0;line-height:1.5">התשואה השוטפת (~6.5%) ניתנת להשקעה חוזרת לבחירתך. עליית הערך הצפויה (~6.5%) מצטברת באופן עצמאי בכל מקרה, בהתאם לשווי הנכסים.</div>
@@ -396,37 +402,6 @@
     </div>
     <div class="disclaimer">⚠️ החישובים המוצגים הם הערכה בלבד על בסיס תשואות צפויות (למעט מסלול ההלוואות, בו התשואה קבועה ומובטחת חוזית), ואינם מהווים ייעוץ השקעות או התחייבות נוספת מכל סוג. כל עסקה ייחודית ותלוית נסיבות.</div>
     <button class="ask-captain" onclick="askAboutFund()">💬 שאל את קפטן קאפה על המסלול הזה</button>
-  </div>
-</div>
-
-<!-- ============ LEAD GATE ============ -->
-<div class="gate-overlay" id="gateOverlay" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-  <div class="gate-card">
-    <div class="gate-head">
-      <img src="captain.png" alt="">
-      <h3 id="gateTitle">נעים להכיר! 👋</h3>
-      <p>כדי שקפטן קאפה יוכל לתת לך את השירות הטוב ביותר, נשמח להכיר אותך בקצרה</p>
-    </div>
-    <div class="gate-body">
-      <div class="gate-fld">
-        <label for="leadName">שם מלא</label>
-        <input type="text" id="leadName" placeholder="ישראל ישראלי">
-      </div>
-      <div class="gate-fld">
-        <label for="leadEmail">אימייל</label>
-        <input type="email" id="leadEmail" placeholder="you@example.com" style="direction:ltr;text-align:right">
-      </div>
-      <label class="gate-consent">
-        <input type="checkbox" id="leadConsent">
-        <span>לפני תחילת השיחה: המידע שתשתף/י ישמש למתן שירות ולמענה על פנייתך, ויעובד באמצעות מערכות בינה מלאכותית ותשתיות ענן, לרבות ספקים הממוקמים מחוץ לישראל. השימוש במידע הוא מרצון. אני מאשר/ת לקבוצת קאפה לשמור את הפרטים שמסרתי ולפנות אליי לצורך מתן השירות שביקשתי. פירוט מלא מופיע ב<a href="https://www.kapparealestate.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%94%D7%90%D7%AA%D7%A8-%D7%95%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%94%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA/" target="_blank" rel="noopener" style="color:var(--teal-dark);text-decoration:underline">תקנון ומדיניות הפרטיות</a>. ניתן להסיר את ההסכמה ולממש זכויות עיון/תיקון בכל עת <a href="#" onclick="openPrivacyForm();return false;" style="color:var(--teal-dark);text-decoration:underline;cursor:pointer">באמצעות טופס פנייה זה</a>. <b>(חובה)</b></span>
-      </label>
-      <label class="gate-consent">
-        <input type="checkbox" id="marketingConsent">
-        <span>אני מעוניין/ת לקבל מקבוצת קאפה מידע שיווקי, עדכונים והצעות בנוגע להשקעות נדל"ן, בדוא"ל או באמצעים אחרים. ניתן לבטל את ההסכמה בכל עת. <b>(רשות)</b></span>
-      </label>
-      <button class="gate-btn" onclick="submitLead()">התחל שיחה עם קפטן קאפה</button>
-      <div class="gate-err" id="gateErr" role="alert" aria-live="assertive"></div>
-    </div>
   </div>
 </div>
 
@@ -451,7 +426,7 @@
         <input type="text" id="privName" placeholder="ישראל ישראלי">
       </div>
       <div class="gate-fld">
-        <label for="privEmail">אימייל (שאיתו נרשמת)</label>
+        <label for="privEmail">אימייל לחזרה אליך</label>
         <input type="email" id="privEmail" placeholder="you@example.com" style="direction:ltr;text-align:right">
       </div>
       <div class="gate-fld">
@@ -483,18 +458,98 @@ function normQ(s){return s.trim().replace(/[?？!।.,]/g,'').toLowerCase();}
 /* ===== PRIVACY REQUEST FORM ===== */
 const PRIVACY_EMAIL='ofer@kappainv.com';
 
-/* ===== COOKIE NOTICE ===== */
-function acceptCookies(){
-  try{localStorage.setItem('kappa_cookie_ok','1');}catch(e){}
-  try{document.cookie='kappa_cookie_ok=1;path=/;max-age=31536000';}catch(e){}
+/* ===== COOKIE CONSENT + ANALYTICS =====
+   GA_ID empty  → analytics is off: the bar is a plain notice with one "הבנתי" button.
+   GA_ID filled → the bar offers "accept all" / "necessary only"; Google Analytics loads ONLY after "accept all".
+   The choice is kept in localStorage and in a cookie (WhatsApp's in-app browser drops localStorage between openings),
+   expires after CONSENT_DAYS, and can be changed at any time from the "הגדרות עוגיות" links. */
+const GA_ID=''; /* ← paste the GA4 Measurement ID here, e.g. 'G-AB12CD34EF' */
+const CONSENT_DAYS=180;
+const ANALYTICS_ON=/^G-[A-Z0-9]+$/.test(GA_ID);
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+let gaLoaded=false;
+let currentScreen='landing';
+
+function readConsent(){
+  let c=null;
+  try{const o=JSON.parse(localStorage.getItem('kappa_consent')||'null');if(o&&o.c&&Date.now()-o.t<CONSENT_DAYS*864e5)c=o.c;}catch(e){}
+  if(!c){const ck=getCookie('kappa_consent');if(ck)c=ck;}
+  return c; /* 'all' | 'necessary' | 'notice' | null */
+}
+function saveConsent(c){
+  try{localStorage.setItem('kappa_consent',JSON.stringify({c:c,t:Date.now()}));}catch(e){}
+  setCookie('kappa_consent',c,CONSENT_DAYS);
+}
+/* Does the stored choice answer the question the bar asks now? ('notice' was given while analytics was off.) */
+function consentSettled(c){return ANALYTICS_ON?(c==='all'||c==='necessary'):!!c;}
+
+function loadGA(){
+  if(gaLoaded||!ANALYTICS_ON)return;
+  gaLoaded=true;
+  window['ga-disable-'+GA_ID]=false;
+  gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('js',new Date());
+  gtag('config',GA_ID,Object.assign({allow_google_signals:false,allow_ad_personalization_signals:false},screenPage(currentScreen)));
+  const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;
+  document.head.appendChild(sc);
+}
+function stopGA(){
+  if(!ANALYTICS_ON)return;
+  window['ga-disable-'+GA_ID]=true;
+  if(gaLoaded)gtag('consent','update',{analytics_storage:'denied'});
+  gaLoaded=false;
+  /* delete the _ga cookies on every domain level GA may have used (it picks the widest: .kapparealestate.co.il) */
+  const parts=location.hostname.split('.');
+  const domains=[''];for(let i=0;i<parts.length-1;i++)domains.push(';domain=.'+parts.slice(i).join('.'));
+  document.cookie.split(';').map(x=>x.split('=')[0].trim()).filter(n=>/^_ga/.test(n)).forEach(n=>{
+    domains.forEach(d=>{document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+d;});
+  });
+}
+function setConsent(c){
+  saveConsent(c);
   document.getElementById('cookieBar').classList.remove('show');
+  if(c==='all')loadGA(); else stopGA();
+}
+function showCookieBar(){
+  document.getElementById('cookieTxtAnalytics').hidden=!ANALYTICS_ON;
+  document.getElementById('cookieBtnsAnalytics').hidden=!ANALYTICS_ON;
+  document.getElementById('cookieBtnsNotice').hidden=ANALYTICS_ON;
+  document.getElementById('cookieBar').classList.add('show');
+}
+function openCookieSettings(){
+  showCookieBar();
+  const b=document.querySelector('#cookieBar .cookie-btns:not([hidden]) button');if(b)b.focus();
 }
 function initCookieBar(){
-  var ok=false;
-  try{ok=localStorage.getItem('kappa_cookie_ok')==='1';}catch(e){}
-  if(!ok){ try{ok=document.cookie.indexOf('kappa_cookie_ok=1')>-1; }catch(e){} }
-  if(!ok)document.getElementById('cookieBar').classList.add('show');
+  const c=readConsent();
+  if(c==='all'&&ANALYTICS_ON)loadGA();
+  if(!consentSettled(c))showCookieBar();
 }
+
+/* Send an analytics event — only if the visitor accepted analytics.
+   Never pass free text the visitor typed: only categories, our own preset texts and numbers. */
+function track(name,params){
+  if(!gaLoaded)return;
+  try{gtag('event',name,params||{});}catch(e){}
+}
+const SCREEN_TITLES={landing:'דף הבית',chat:'שיחה',calc:'מחשבון'};
+function screenPage(name){
+  return {page_title:'Captain Kappa — '+(SCREEN_TITLES[name]||name),page_location:location.origin+'/'+(name==='landing'?'':name)};
+}
+function amountBucket(a){return a<50000?'<50K':a<100000?'50K-100K':a<250000?'100K-250K':a<500000?'250K-500K':'500K+';}
+/* Link clicks: meeting / email / phone buttons, and links inside the bot's answers */
+document.addEventListener('click',function(e){
+  const a=e.target&&e.target.closest?e.target.closest('a'):null;
+  if(!a)return;
+  if(a.dataset.cta){track('cta_click',{method:a.dataset.cta});return;}
+  if(a.closest('.ac-body')){
+    const h=a.href||'';
+    if(/calendly\.com/.test(h))track('cta_click',{method:'calendly_in_answer'});
+    else if(/youtu\.?be/.test(h))track('testimonial_click',{});
+    else track('answer_link_click',{link_domain:(a.hostname||'').replace(/^www\./,'')});
+  }
+});
 
 /* ===== A11Y: DIALOG FOCUS MANAGEMENT (WCAG 2.4.3, 2.1.2) ===== */
 var _lastFocus=null;
@@ -515,7 +570,6 @@ function a11yTrap(e){
   var open=document.querySelector('.gate-overlay.show');
   if(!open)return;
   if(e.key==='Escape'){
-    if(open.id==='gateOverlay')return; /* gate is mandatory */
     open.classList.remove('show');
     if(_lastFocus&&_lastFocus.focus)_lastFocus.focus();
     return;
@@ -595,7 +649,7 @@ async function sendPrivacyRequest(){
     const res=await fetch(PRIVACY_WEBHOOK,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({requestType:type,name:name,email:email,details:details})
+      body:JSON.stringify({requestType:type,name:name,email:email,details:withSessionIds(details)})
     });
     if(!res.ok)throw new Error('bad status '+res.status);
     st.style.color='#1e9e5a';
@@ -609,6 +663,12 @@ async function sendPrivacyRequest(){
     btn.disabled=false;btn.textContent=orig;
   }
 }
+/* Without registration, chats are logged by conversation ID only — attach this browser's IDs so the request can be matched. */
+function withSessionIds(details){
+  const ids=recentSessions();
+  if(!ids.length)return details;
+  return details+(details?'\n\n':'')+'מזהי שיחות מהדפדפן הזה: '+ids.join(', ');
+}
 function copyPrivEmail(){
   const msg=document.getElementById('privCopyMsg');
   const done=function(){msg.textContent='הועתק ✓';setTimeout(function(){msg.textContent='';},2000);};
@@ -621,10 +681,12 @@ function copyPrivEmail(){
   }
 }
 
-/* ===== LEAD GATE ===== */
-const FREE_QUESTIONS=0; // 0 = require registration before first question; N = allow N free questions first
-let questionCount=0;
-let pendingQuestion=null;
+/* ===== VISITOR STATE (no registration gate) =====
+   Anyone can start chatting right away. Visitors who registered under the old gate still have their
+   name/email in the browser; it keeps being sent so the bot can greet them by name.
+   This browser's recent conversation IDs are kept locally, so a privacy-rights request can point
+   Kappa to the right chat logs even when the visitor never gave an email. */
+let questionCount=0; /* questions in the current conversation */
 function setCookie(name,value,days){
   try{
     const d=new Date();d.setTime(d.getTime()+days*24*60*60*1000);
@@ -638,9 +700,7 @@ function getCookie(name){
   }catch(e){return null;}
 }
 function getLead(){
-  // Prefer localStorage; fall back to a long-lived cookie for browsers/in-app
-  // webviews (e.g. WhatsApp's built-in browser) that don't persist localStorage
-  // between separate openings of the link.
+  /* localStorage first; cookie fallback for in-app webviews (e.g. WhatsApp) that drop localStorage */
   try{
     const ls=localStorage.getItem('kappa_lead');
     if(ls)return JSON.parse(ls);
@@ -655,30 +715,18 @@ function getLead(){
   }catch(e){}
   return null;
 }
-function saveLead(l){
-  const s=JSON.stringify(l);
-  try{localStorage.setItem('kappa_lead',s);}catch(e){}
-  setCookie('kappa_lead',s,365);
+function rememberSession(id){
+  try{
+    const list=JSON.parse(localStorage.getItem('kappa_sids')||'[]').filter(x=>x!==id);
+    list.unshift(id);
+    localStorage.setItem('kappa_sids',JSON.stringify(list.slice(0,20)));
+  }catch(e){}
 }
-function needGate(){return !getLead() && questionCount>=FREE_QUESTIONS;}
-function showGate(){document.getElementById('gateOverlay').classList.add('show');setTimeout(()=>document.getElementById('leadName').focus(),200);}
-function hideGate(){document.getElementById('gateOverlay').classList.remove('show');}
-function submitLead(){
-  const name=document.getElementById('leadName').value.trim();
-  const email=document.getElementById('leadEmail').value.trim();
-  const consent=document.getElementById('leadConsent').checked;
-  const marketingConsent=document.getElementById('marketingConsent').checked;
-  const err=document.getElementById('gateErr');
-  document.getElementById('leadName').classList.remove('err');
-  document.getElementById('leadEmail').classList.remove('err');
-  if(name.length<2){err.textContent='נא להזין שם מלא';document.getElementById('leadName').classList.add('err');return;}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent='נא להזין כתובת אימייל תקינה';document.getElementById('leadEmail').classList.add('err');return;}
-  if(!consent){err.textContent='נדרש אישור השימוש במידע כדי להמשיך';return;}
-  saveLead({name,email,consentAt:new Date().toISOString(),marketingConsent:marketingConsent,marketingConsentAt:marketingConsent?new Date().toISOString():''});
-  window.newLeadPending=true;
-  err.textContent='';
-  hideGate();
-  if(pendingQuestion){const q=pendingQuestion;pendingQuestion=null;submitQuestion(q);}
+function recentSessions(){
+  let list=[];
+  try{list=JSON.parse(localStorage.getItem('kappa_sids')||'[]');}catch(e){}
+  if(questionCount>0&&!list.includes(sid))list.unshift(sid);
+  return list.slice(0,20);
 }
 const CLEVELAND_IMG='https://commons.wikimedia.org/wiki/Special:FilePath/Cleveland_skyline_from_Edgewater_Park,_May_2025.jpg?width=900';
 
@@ -734,6 +782,7 @@ const INTENT_RE=/(רוצה להשקיע|מעוניין|מעוניינת|איך �
 
 /* ================= NAVIGATION ================= */
 function showScreen(name){
+  if(name!==currentScreen){currentScreen=name;track('page_view',screenPage(name));}
   /* move focus to the newly shown screen for screen-reader users */
   setTimeout(function(){
     var s=document.getElementById('screen-'+name);
@@ -745,6 +794,8 @@ function showScreen(name){
   window.scrollTo(0,0);
 }
 function goHome(){
+  if(questionCount>0)track('new_conversation',{previous_questions:questionCount});
+  questionCount=0;
   sid='sess_'+Math.random().toString(36).substr(2,9)+'_'+Date.now();
   askedSet.clear();
   document.getElementById('chatInner').innerHTML='';
@@ -762,13 +813,13 @@ function startChat(){
   if(!v)return;
   document.getElementById('mainInput').value='';
   showScreen('chat');
-  submitQuestion(v);
+  submitQuestion(v,'landing_input');
 }
-function askFromLanding(q){showScreen('chat');submitQuestion(q);}
+function askFromLanding(q,source){showScreen('chat');submitQuestion(q,source||'landing');}
 function showContactCTA(){
   showScreen('chat');
   addUserMsg('אשמח לתאם שיחה');
-  addCTA();
+  addCTA('contact_card');
 }
 
 /* ================= CHAT CORE ================= */
@@ -844,7 +895,7 @@ function fundCardHTML(key){
       <div class="fc-row"><span class="k">השקעה מינימלית</span><span class="v">${f.min}</span></div>
     </div>
     <div style="padding:0 18px 14px;font-size:12.5px;color:var(--gray);line-height:1.6">${note}</div>
-    <button class="fc-btn" onclick="submitQuestion('ספר לי עוד על ${f.name}')">שאל עוד על המסלול</button>
+    <button class="fc-btn" data-fund="${key}">שאל עוד על המסלול</button>
   </div>`;
 }
 function compareTableHTML(keys){
@@ -888,6 +939,7 @@ function addAgentAnswer(userQ,answer,liveNode){
     ${inner}
     ${isFallback?'':'<div class="ac-src">📚 מקור: מאגר הידע הרשמי של קאפה</div>'}
   </div>`);
+  card.querySelectorAll('.fc-btn[data-fund]').forEach(b=>b.onclick=()=>submitQuestion('ספר לי עוד על '+FUNDS[b.dataset.fund].name,'fund_card'));
   if(replacing){card.style.animation='none';liveNode.replaceWith(card);}
   else document.getElementById('chatInner').appendChild(card);
 
@@ -897,24 +949,25 @@ function addAgentAnswer(userQ,answer,liveNode){
     const fups=(FOLLOWUPS[topic.title]||FOLLOWUPS['default']).filter(f=>!askedSet.has(normQ(f)));
     const shown=fups.slice(0,3);
     const chips=el(`<div class="chips">`+shown.map(f=>`<button class="chip">${f}</button>`).join('')+`</div>`);
-    chips.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>submitQuestion(ch.textContent));
+    chips.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>submitQuestion(ch.textContent,'followup_chip'));
     if(shown.length) document.getElementById('chatInner').appendChild(chips);
   }
 
   answerCount++;
-  if(!ctaShown && (meetingIntentNow || answerCount>=4)){addCTA();ctaShown=true;}
+  if(!ctaShown && (meetingIntentNow || answerCount>=4)){addCTA(meetingIntentNow?'intent':'after_4_answers');ctaShown=true;}
   if(replacing) body.scrollTop=keepScroll; /* reader already saw the top of this answer while it streamed */
   else scrollToMsgTop(card);
 }
 function escapeHTML(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
 
-function addCTA(){
+function addCTA(trigger){
+  track('cta_shown',{trigger:trigger||'other'});
   const c=el(`<div class="cta-card">
     <h3>📅 נשמע שאתה בכיוון! נתאם שיחת היכרות קצרה?</h3>
     <div class="cta-btns">
-      <a class="cta-btn" href="https://calendly.com/ofer-kappainv/30min" target="_blank">📅 קבע פגישה עכשיו</a>
-      <a class="cta-btn ghost" href="mailto:ofer@kappainv.com?subject=תיאום שיחת היכרות - קפטן קאפה&body=היי, שוחחתי עם קפטן קאפה ואשמח לתאם שיחת היכרות קצרה.">📩 במייל</a>
-      <a class="cta-btn ghost" href="tel:0542376933">📞 054-2376933</a>
+      <a class="cta-btn" data-cta="calendly" href="https://calendly.com/ofer-kappainv/30min" target="_blank">📅 קבע פגישה עכשיו</a>
+      <a class="cta-btn ghost" data-cta="email" href="mailto:ofer@kappainv.com?subject=תיאום שיחת היכרות - קפטן קאפה&body=היי, שוחחתי עם קפטן קאפה ואשמח לתאם שיחת היכרות קצרה.">📩 במייל</a>
+      <a class="cta-btn ghost" data-cta="phone" href="tel:0542376933">📞 054-2376933</a>
     </div>
   </div>`);
   document.getElementById('chatInner').appendChild(c);scrollBottom();
@@ -1000,22 +1053,29 @@ function setMini(state){
   if(state)m.classList.add(state);
 }
 
-async function submitQuestion(text){
+/* Where a question came from. Preset sources send our own button text to analytics; typed questions send only their topic. */
+const PRESET_SOURCES={topic_card:1,popular_question:1,followup_chip:1,fund_card:1};
+async function submitQuestion(text,source){
   if(busy)return;
-  if(needGate()){pendingQuestion=text;showGate();return;}
   busy=true;
   questionCount++;
+  if(questionCount===1)rememberSession(sid);
+  const qn=questionCount, qTopic=(topicOf(text)||{title:'כללי'}).title;
+  const qEvt={source:source||'unknown',topic:qTopic,question_number:qn};
+  if(PRESET_SOURCES[source])qEvt.preset_question=text.slice(0,100);
+  track('question_asked',qEvt);
+  const t0=performance.now();let ttft=0;
   askedSet.add(normQ(text));
   document.getElementById('sendBtn').disabled=true;
   addUserMsg(text);showTyping();setMini('thinking');
   const lead=getLead()||{};
-  const isNew=window.newLeadPending===true;
   const log=document.getElementById('chatInner');
   let live=null,frame=0,pending='',settled=false;
   const paint=()=>{frame=0;if(live)live.querySelector('.ac-body').textContent=pending;};
   const onDelta=t=>{
     pending=t;
     if(!live){
+      ttft=Math.round(performance.now()-t0);
       hideTyping();setMini('speaking');
       log.setAttribute('aria-busy','true'); /* screen readers: announce the answer once, when complete */
       live=liveCard();log.appendChild(live);paint();scrollToMsgTop(live);
@@ -1027,6 +1087,12 @@ async function submitQuestion(text){
     if(settled)return;settled=true;
     if(frame){cancelAnimationFrame(frame);frame=0;}
     hideTyping();
+    const totalMs=Math.round(performance.now()-t0);
+    if(reply){
+      const pk=pickFunds(text,reply);
+      track('answer_received',{topic:qTopic,question_number:qn,ttft_ms:ttft||totalMs,total_ms:totalMs,
+        fallback:FALLBACK_RE.test(reply),fund_display:pk.table?'table':(pk.card?'card':'none')});
+    }else track('answer_error',{topic:qTopic,question_number:qn,reason:err?'connection':'empty',total_ms:totalMs});
     if(reply){addAgentAnswer(text,reply,live);setMini('speaking');setTimeout(()=>setMini(null),2000);}
     else if(err&&!live){addAgentAnswer(text,'נתקלנו בבעיית חיבור זמנית. נסה שוב בעוד רגע, או פנה אלינו ישירות: ofer@kappainv.com | 054-2376933');setMini(null);}
     else{addAgentAnswer(text,'מצטער, לא הצלחתי לקבל תשובה כרגע. נסה שוב או פנה אלינו: ofer@kappainv.com',live);setMini(null);}
@@ -1035,8 +1101,7 @@ async function submitQuestion(text){
   };
   try{
     const r=await fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({action:'sendMessage',sessionId:sid,chatInput:text,userName:lead.name||'',userEmail:lead.email||'',isNewLead:isNew,marketingConsent:lead.marketingConsent===true})});
-    if(isNew)window.newLeadPending=false;
+      body:JSON.stringify({action:'sendMessage',sessionId:sid,chatInput:text,userName:lead.name||'',userEmail:lead.email||'',isNewLead:false,marketingConsent:lead.marketingConsent===true})});
     if(!r.ok)throw new Error('HTTP '+r.status);
     await readReply(r,onDelta,settle);
   }catch(e){
@@ -1048,7 +1113,7 @@ function sendMessage(){
   const i=document.getElementById('chatInput');
   const v=i.value.trim();if(!v)return;
   i.value='';i.style.height='auto';
-  submitQuestion(v);
+  submitQuestion(v,'chat_input');
 }
 
 /* ================= CALCULATOR ================= */
@@ -1058,7 +1123,7 @@ function buildFundOpts(){
   for(const key in FUNDS){const f=FUNDS[key];
     const o=el(`<div class="fopt ${key===selFund?'sel':''}" data-k="${key}">
       <span class="fo-icon">${f.icon}</span><span class="fo-name">${f.name}</span><span class="fo-ret">${f.fixed?'':'~'}${f.ret}%</span></div>`);
-    o.onclick=()=>{selFund=key;buildFundOpts();calc();};
+    o.onclick=()=>{selFund=key;buildFundOpts();calc();track('calc_fund_select',{fund:key});};
     w.appendChild(o);}
 }
 function formatAmount(inp){
@@ -1114,8 +1179,9 @@ function calc(){
 }
 function askAboutFund(){
   const f=FUNDS[selFund];const amt=getAmount();
+  track('calc_ask_captain',{fund:selFund,amount_bucket:amountBucket(amt)});
   showScreen('chat');
-  submitQuestion(`אני שוקל להשקיע $${amt.toLocaleString('en-US')} במסלול ${f.name}. ספר לי עוד על המסלול הזה`);
+  submitQuestion(`אני שוקל להשקיע $${amt.toLocaleString('en-US')} במסלול ${f.name}. ספר לי עוד על המסלול הזה`,'calculator');
 }
 </script>
 
@@ -1124,11 +1190,16 @@ function askAboutFund(){
 <div class="cookie-bar" id="cookieBar" role="region" aria-label="הודעת עוגיות">
   <div class="cookie-inner">
     <div class="cookie-txt">
-      אנו משתמשים באחסון מקומי ובעוגיה טכנית הכרחית לצורך תפעול השירות ושמירת פרטי ההרשמה שלך בין מסכים. איננו משתמשים בעוגיות פרסום או מעקב.
+      <span>אנו משתמשים באחסון מקומי ובעוגיות הכרחיות לצורך תפעול השירות ושמירת ההעדפות שלך. איננו משתמשים בעוגיות פרסום.</span>
+      <span id="cookieTxtAnalytics" hidden>בהסכמתך נשתמש גם בעוגיות סטטיסטיקה של Google Analytics, כדי להבין איך משתמשים בקפטן קאפה ולשפר אותו. תוכן השיחות לא נשלח לגוגל. אפשר לשנות את הבחירה בכל עת בקישור "הגדרות עוגיות" בתחתית העמוד.</span>
       <a href="https://www.kapparealestate.co.il/%D7%AA%D7%A7%D7%A0%D7%95%D7%9F-%D7%94%D7%90%D7%AA%D7%A8-%D7%95%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%94%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA/" target="_blank" rel="noopener">למידע נוסף</a>
     </div>
-    <div class="cookie-btns">
-      <button class="cookie-btn primary" onclick="acceptCookies()">הבנתי</button>
+    <div class="cookie-btns" id="cookieBtnsAnalytics" hidden>
+      <button class="cookie-btn primary" onclick="setConsent('all')">אישור כל העוגיות</button>
+      <button class="cookie-btn" onclick="setConsent('necessary')">רק הכרחיות</button>
+    </div>
+    <div class="cookie-btns" id="cookieBtnsNotice">
+      <button class="cookie-btn primary" onclick="setConsent('notice')">הבנתי</button>
     </div>
   </div>
 </div>
