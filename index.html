@@ -411,7 +411,7 @@
           <div style="font-size:0.7188rem;color:var(--gray);padding:6px 4px 0;line-height:1.5">התשואה השוטפת (כ-6.5%) ניתנת להשקעה חוזרת לבחירתך. עליית הערך הצפויה (כ-6.5%) מצטברת באופן עצמאי בכל מקרה, בהתאם לשווי הנכסים.</div>
         </div>
         <div id="fixedNote" style="margin-top:16px;display:none;background:var(--gold-light);border-radius:12px;padding:12px 14px;font-size:0.8125rem;color:#7A6516;font-weight:600">
-          🔒 מסלול זה מציע תשואה קבועה ומובטחת מראש — אינה משתערכת ואינה תלויה בתוצאות עסקיות.
+          🔒 הלוואה של המשקיע לקאפה בריבית קבועה של 8% לשנה, מגובה בהערה מדרגה ראשונה על נכס. הריבית אינה משתערכת.
         </div>
       </div>
       <div class="panel">
@@ -423,7 +423,7 @@
         <div class="chart" id="chart"></div>
       </div>
     </div>
-    <div class="disclaimer">⚠️ החישובים המוצגים הם הערכה בלבד על בסיס תשואות צפויות (למעט מסלול ההלוואות, בו התשואה קבועה ומובטחת חוזית), ואינם מהווים ייעוץ השקעות או התחייבות נוספת מכל סוג. כל עסקה ייחודית ותלוית נסיבות.</div>
+    <div class="disclaimer">⚠️ החישובים המוצגים הם הערכה בלבד על בסיס תשואות צפויות (במסלול ההלוואות הריבית קבועה לפי הסכם ההלוואה), ואינם מהווים ייעוץ השקעות או התחייבות נוספת מכל סוג. כל עסקה ייחודית ותלוית נסיבות.</div>
     <button class="ask-captain" onclick="askAboutFund()">💬 שאל את קפטן קאפה על המסלול הזה</button>
   </div>
 </div>
@@ -760,7 +760,7 @@ const FUNDS={
     kw:[/מולטי[\s\-־–]?סינגל/,/multi[\s\-]?single/i]},
   brick:{name:'Kappa Brick Capital',icon:'🏢',ret:13,years:5,risk:'בינונית',min:'$50,000',reinvest:true,fixed:false,cashYield:6.5,apprec:6.5,
     kw:[/בריק/,/brick/i,/מגוון אסטרטגיות/,/תיק השקעות מגוון/]},
-  flip:{name:'השקעות טווח קצר (פליפים)',icon:'🔨',ret:18,years:2,risk:'גבוהה',min:'$100,000',reinvest:false,fixed:false,
+  flip:{name:'השקעות טווח קצר (פליפים)',icon:'🔨',ret:18,years:2,risk:'גבוהה',min:'$100,000',reinvest:false,fixed:false,existingOnly:true,
     kw:[/פליפ/,/flip/i,/השבחה ומכירה/,/מסלול ההשבחה/,/השקעות? (?:ה|ל)?טווח (?:ה)?קצר/]},
   loan:{name:'הלוואות מגובות נדל"ן',icon:'🛡',ret:8,years:3,risk:'נמוכה',min:'$100,000',reinvest:false,fixed:true,
     kw:[/הלווא(?:ה|ות) ה?מגוב/,/מגוב\S* (?:ב|ה)?נדל/,/flat\s?8/i,/פל[או]?ט 8/]}
@@ -789,7 +789,7 @@ const TRACKISH_RE=/מסלול|תשוא/;
 const FALLBACK_RE=/^\s*(אין לי מידע|אין לי נתונים|יש כרגע עיכוב|נתקלנו בבעיית|מצטער, לא הצלחתי|אני עוזר בשאלות על השקעות|איני יכול ל(?:חשוף|שתף))/;
 
 const FOLLOWUPS={
-  'תשואות':['מה רמות הסיכון בכל מסלול?','השווה בין כל המסלולים','איזה מסלול מאפשר ריבית דריבית?','מה ההבדל בין תשואה מובטחת לצפויה?'],
+  'תשואות':['מה רמות הסיכון בכל מסלול?','השווה בין כל המסלולים','איזה מסלול מאפשר ריבית דריבית?','מה ההבדל בין ריבית קבועה לתשואה צפויה?'],
   'מיסוי':['מה זה דוח K-1?','כמה עולה רואה חשבון אמריקאי?','האם משלמים מס גם בישראל?','מתי מגישים את הדוחות?'],
   'ביטחונות':['מה המבנה המשפטי של ההשקעה?','איפה רשומה הקרן?','מה קורה אם רוצים לצאת מוקדם?','מי בעל השליטה בנכסים?'],
   'יציאה מהשקעה':['כמה זמן לוקחת יציאה בפועל?','האם הכסף נעול לתקופה קבועה?','מה מקבלים בעת יציאה?','האם אפשר למכור לחלקים?'],
@@ -797,7 +797,7 @@ const FOLLOWUPS={
   'על קאפה':['מי הצוות המקומי בקליבלנד?','כמה עסקאות קאפה כבר ביצעה?','יש המלצות מצולמות של משקיעים?','מי מייסדי החברה?'],
   'המלצות משקיעים':['איך מצטרפים כמשקיע חדש?','מה הסכום המינימלי הנדרש?','ספר לי על מסלולי ההשקעה'],
   'תהליך ההשקעה':['מה הסכום המינימלי להתחלה?','כמה זמן לוקח כל התהליך?','אילו מסמכים חותמים?'],
-  'מסלולי השקעה':['השווה בין כל המסלולים','איזה מסלול הכי מתאים למתחילים?','באיזה מסלול יש ריבית דריבית?','מה ההבדל בין תשואה מובטחת לצפויה?'],
+  'מסלולי השקעה':['השווה בין כל המסלולים','איזה מסלול הכי מתאים למתחילים?','באיזה מסלול יש ריבית דריבית?','מה ההבדל בין ריבית קבועה לתשואה צפויה?'],
   'default':['אילו ביטחונות יש למשקיע?','ספר לי על הצוות של קאפה','איך מתבצע תהליך ההצטרפות?']
 };
 
@@ -964,17 +964,17 @@ function linkify(text){
 }
 function fundCardHTML(key){
   const f=FUNDS[key];
-  const retLabel=f.fixed?`${f.ret}% <span style="font-size:0.6875rem;font-weight:600">(מובטחת)</span>`:`כ-${f.ret}%`;
+  const retLabel=f.fixed?`${f.ret}% <span style="font-size:0.6875rem;font-weight:600">(ריבית קבועה)</span>`:`כ-${f.ret}%`;
   const note=f.reinvest
     ? '💡 ניתן לבחור להשקיע מחדש את התקבולים הרבעוניים וליהנות מריבית דריבית'
-    : (f.fixed ? '💡 תשואה קבועה ומובטחת מראש — לא משתערכת, ללא אפשרות ריבית דריבית' : '💡 מסלול חד-פעמי ללא תקבולים שוטפים להשקעה מחדש');
+    : (f.fixed ? '💡 הלוואה של המשקיע לקאפה, מגובה בהערה מדרגה ראשונה על נכס ששוויו גבוה מסכום ההלוואה. הריבית קבועה ואינה משתערכת' : '🔒 מסלול השמור למשקיעים קיימים של קאפה. המידע מוצג לידיעה בלבד');
   return `<div class="fund-card">
     <div class="fc-head"><span>${f.icon}</span> ${f.name}</div>
     <div class="fc-rows">
       <div class="fc-row"><span class="k">תשואה שנתית</span><span class="v gold">${retLabel}</span></div>
       <div class="fc-row"><span class="k">אופק השקעה</span><span class="v">${f.years} שנים</span></div>
       <div class="fc-row"><span class="k">רמת סיכון</span><span class="v">${f.risk}</span></div>
-      <div class="fc-row"><span class="k">השקעה מינימלית</span><span class="v">${f.min}</span></div>
+      <div class="fc-row"><span class="k">${f.existingOnly?'זמינות':'השקעה מינימלית'}</span><span class="v">${f.existingOnly?'למשקיעים קיימים':f.min}</span></div>
     </div>
     <div style="padding:0 18px 14px;font-size:0.7812rem;color:var(--gray);line-height:1.6">${note}</div>
     <button class="fc-btn" data-fund="${key}">שאל עוד על המסלול</button>
@@ -982,11 +982,11 @@ function fundCardHTML(key){
 }
 function compareTableHTML(keys){
   const rows=keys.map(k=>{const f=FUNDS[k];
-    const retLabel=f.fixed?`<span class="gold">${f.ret}% (מובטחת)</span>`:`<span class="gold">כ-${f.ret}%</span>`;
+    const retLabel=f.fixed?`<span class="gold">${f.ret}% (ריבית קבועה)</span>`:`<span class="gold">כ-${f.ret}%</span>`;
     const reinvestLabel=f.reinvest?'✅ כן':'—';
-    return `<tr><td data-l="מסלול"><b>${f.icon} ${f.name}</b></td><td data-l="תשואה">${retLabel}</td><td data-l="אופק">${f.years} שנים</td><td data-l="סיכון">${f.risk}</td><td data-l="ריבית דריבית">${reinvestLabel}</td><td data-l="מינימום">${f.min}</td></tr>`;}).join('');
+    return `<tr><td data-l="מסלול"><b>${f.icon} ${f.name}</b></td><td data-l="תשואה שנתית">${retLabel}</td><td data-l="אופק">${f.years} שנים</td><td data-l="סיכון">${f.risk}</td><td data-l="ריבית דריבית">${reinvestLabel}</td><td data-l="מינימום">${f.existingOnly?'למשקיעים קיימים':f.min}</td></tr>`;}).join('');
   return `<div class="cmp-wrap"><table class="cmp">
-    <tr class="cmp-head"><th>מסלול</th><th>תשואה</th><th>אופק</th><th>סיכון</th><th>ריבית דריבית</th><th>מינימום</th></tr>${rows}</table></div>`;
+    <tr class="cmp-head"><th>מסלול</th><th>תשואה שנתית</th><th>אופק</th><th>סיכון</th><th>ריבית דריבית</th><th>מינימום</th></tr>${rows}</table></div>`;
 }
 function timelineHTML(){
   const steps=['שיחת היכרות והתאמת מסלול','חתימה על הסכמי השקעה','העברת כספי ההשקעה','הצטרפות רשמית כמשקיע','עדכונים ודיווחים רבעוניים'];
@@ -1012,7 +1012,7 @@ function addAgentAnswer(userQ,answer,liveNode,opt){
 
   let inner='';
   if(pick.table) inner+=compareTableHTML(pick.table);
-  else if(pick.card) inner+=`<div style="margin:14px 20px 0;font-size:0.75rem;font-weight:600;color:var(--gray)">📌 לדוגמה, כך נראית אפשרות השקעה:</div>`+fundCardHTML(pick.card);
+  else if(pick.card) inner+=`<div style="margin:14px 20px 0;font-size:0.75rem;font-weight:600;color:var(--gray)">${FUNDS[pick.card].existingOnly?'📌 פרטי המסלול, לידיעה:':'📌 לדוגמה, כך נראית אפשרות השקעה:'}</div>`+fundCardHTML(pick.card);
   if(!isFallback&&topic.timeline) inner+=timelineHTML();
   if(!isFallback&&topic.img) inner+=cityImgHTML();
 
@@ -1223,7 +1223,7 @@ function sendMessage(){
 let selFund='multi';
 function buildFundOpts(){
   const w=document.getElementById('fundOpts');w.innerHTML='';
-  for(const key in FUNDS){const f=FUNDS[key];
+  for(const key in FUNDS){const f=FUNDS[key];if(f.existingOnly)continue; /* not open to new investors, so nothing to calculate */
     const o=el(`<button type="button" class="fopt ${key===selFund?'sel':''}" data-k="${key}" aria-pressed="${key===selFund}">
       <span class="fo-icon">${f.icon}</span><span class="fo-name">${f.name}</span><span class="fo-ret">${f.fixed?'':'כ-'}${f.ret}%</span></button>`);
     o.onclick=()=>{selFund=key;buildFundOpts();calc();w.querySelector('.sel').focus();track('calc_fund_select',{fund:key});};
@@ -1262,7 +1262,7 @@ function calc(){
   fixedNote.style.display=f.fixed?'block':'none';
   const doCompound=f.reinvest && chk.checked;
 
-  document.getElementById('rRetLabel').textContent=f.fixed?'תשואה שנתית מובטחת':'תשואה שנתית צפויה';
+  document.getElementById('rRetLabel').textContent=f.fixed?'ריבית שנתית קבועה':'תשואה שנתית צפויה';
   document.getElementById('rRet').textContent=(f.fixed?f.ret:'כ-'+f.ret)+'%';
   document.getElementById('rTotalLabel').textContent=doCompound?'שווי בתום התקופה (ריבית דריבית רבעונית)':'שווי משוער בתום התקופה';
 
