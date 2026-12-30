@@ -48,14 +48,15 @@
     --shadow-lg:0 8px 32px rgba(27,42,74,.12);
   }
   body{font-family:'Heebo',sans-serif;background:var(--bg);color:var(--navy);min-height:100vh;direction:rtl}
+  body.a11y-contrast{--navy:#0B1220;--navy-light:#1B2A4A;--teal:#0A4F52;--teal-dark:#083E40;--teal-light:#DDF1F1;--gold:#5C4700;--gray:#1F2937;--gray-light:#1F2937;--border:#4B5768;--bg:#FFFFFF}
   button{font-family:'Heebo',sans-serif;cursor:pointer}
 
   /* ===== HEADER ===== */
   header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 32px}
-  .logo-link{cursor:pointer;display:flex;align-items:center}
+  .logo-link{cursor:pointer;display:flex;align-items:center;background:none;border:none;padding:0}
   .logo-img{height:52px;width:auto}
   .nav-btns{display:flex;gap:10px}
-  .nav-btn{background:transparent;border:1.5px solid var(--border);border-radius:12px;padding:9px 18px;font-size:14px;font-weight:600;color:var(--navy);transition:all .2s}
+  .nav-btn{background:transparent;border:1.5px solid var(--border);border-radius:12px;padding:9px 18px;font-size:0.875rem;font-weight:600;color:var(--navy);transition:all .2s}
   .nav-btn:hover{border-color:var(--teal);color:var(--teal-dark);background:var(--teal-light)}
   .nav-btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
   .nav-btn.primary:hover{background:var(--navy-light)}
@@ -72,71 +73,71 @@
   @keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.008)}}
   .hero-captain.wave{animation:wave 1.4s ease-in-out}
   @keyframes wave{0%,100%{transform:translateY(0) rotate(0)}15%{transform:translateY(-8px) rotate(-1.5deg)}30%{transform:translateY(-4px) rotate(1.5deg)}45%{transform:translateY(-8px) rotate(-1deg)}60%{transform:translateY(-2px) rotate(.5deg)}}
-  .hero h1{font-size:36px;font-weight:800;letter-spacing:-.5px;margin-bottom:6px}
-  .hero .sub{font-size:17px;font-weight:600;color:var(--teal-dark);margin-bottom:10px}
-  .hero .desc{font-size:15px;color:var(--gray);max-width:560px;margin:0 auto 30px;line-height:1.7}
+  .hero h1{font-size:2.25rem;font-weight:800;letter-spacing:-.5px;margin-bottom:6px}
+  .hero .sub{font-size:1.0625rem;font-weight:600;color:var(--teal-dark);margin-bottom:10px}
+  .hero .desc{font-size:0.9375rem;color:var(--gray);max-width:560px;margin:0 auto 30px;line-height:1.7}
 
   .main-input-wrap{max-width:640px;margin:0 auto 44px;position:relative}
-  .main-input{width:100%;background:var(--white);border:2px solid var(--border);border-radius:24px;padding:19px 56px 19px 24px;font-size:16px;font-family:'Heebo',sans-serif;color:var(--navy);outline:none;box-shadow:var(--shadow-md);transition:border-color .2s;direction:rtl}
+  .main-input{width:100%;background:var(--white);border:2px solid var(--border);border-radius:24px;padding:19px 24px 19px 62px;font-size:1rem;font-family:'Heebo',sans-serif;color:var(--navy);outline:none;box-shadow:var(--shadow-md);transition:border-color .2s;direction:rtl}
   .main-input:focus{border-color:var(--teal)}
   .main-input::placeholder{color:var(--gray-light)}
   .main-send{position:absolute;right:auto;left:10px;top:50%;transform:translateY(-50%);width:42px;height:42px;background:var(--teal);border:none;border-radius:14px;display:flex;align-items:center;justify-content:center;transition:all .2s}
   .main-send:hover{background:var(--teal-dark);transform:translateY(-50%) scale(1.05)}
   .main-send svg{width:19px;height:19px;fill:#fff;transform:scaleX(-1)}
 
-  .section-label{display:flex;align-items:center;gap:14px;margin:0 0 20px;color:var(--gray-light);font-size:13px;font-weight:600;letter-spacing:.5px}
+  .section-label{display:flex;align-items:center;gap:14px;margin:0 0 20px;color:var(--gray-light);font-size:0.8125rem;font-weight:600;letter-spacing:.5px}
   .section-label::before,.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
 
   .topics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:44px}
   .topic-card{background:var(--white);border:1.5px solid var(--border);border-radius:16px;padding:22px 14px;text-align:center;transition:all .22s cubic-bezier(.34,1.2,.64,1);box-shadow:var(--shadow-sm)}
   .topic-card:hover{transform:translateY(-3px);border-color:var(--teal);box-shadow:var(--shadow-md)}
-  .topic-card .t-icon{font-size:28px;display:block;margin-bottom:10px}
-  .topic-card .t-name{font-size:14px;font-weight:700;color:var(--navy)}
+  .topic-card .t-icon{font-size:1.75rem;display:block;margin-bottom:10px}
+  .topic-card .t-name{font-size:0.875rem;font-weight:700;color:var(--navy)}
 
   .sq-list{max-width:640px;margin:0 auto 48px}
-  .sq-item{display:flex;align-items:center;justify-content:space-between;width:100%;background:transparent;border:none;border-bottom:1px solid var(--border);padding:15px 6px;font-size:15px;color:var(--navy);text-align:right;transition:all .18s}
+  .sq-item{display:flex;align-items:center;justify-content:space-between;width:100%;background:transparent;border:none;border-bottom:1px solid var(--border);padding:15px 6px;font-size:0.9375rem;color:var(--navy);text-align:right;transition:all .18s}
   .sq-item:hover{color:var(--teal-dark);padding-right:12px}
-  .sq-item .arrow{color:var(--gray-light);font-size:16px;transition:transform .18s}
+  .sq-item .arrow{color:var(--gray-light);font-size:1rem;transition:transform .18s}
   .sq-item:hover .arrow{transform:translateX(-4px);color:var(--teal)}
 
-  .landing-footer{text-align:center;padding:24px 0 36px;font-size:13px;color:var(--gray-light)}
+  .landing-footer{text-align:center;padding:24px 0 36px;font-size:0.8125rem;color:var(--gray-light)}
   .landing-footer a{color:var(--teal-dark);text-decoration:none;margin:0 6px}
 
   /* ===== CHAT ===== */
-  #screen-chat{height:calc(100vh - 72px);display:none}
+  #screen-chat{height:calc(100vh - 72px);height:calc(100dvh - 72px);display:none}
   #screen-chat.active{display:flex;flex-direction:column}
   .chat-body{flex:1;overflow-y:auto;padding:24px 0 12px}
   .chat-inner{max-width:760px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column;gap:18px}
   .msg-user{align-self:flex-start;display:flex;flex-direction:row-reverse;gap:10px;max-width:80%}
-  .msg-user .bubble{background:var(--teal);color:#fff;padding:13px 18px;border-radius:18px;border-top-left-radius:4px;font-size:15px;line-height:1.6}
+  .msg-user .bubble{background:var(--teal);color:#fff;padding:13px 18px;border-radius:18px;border-top-left-radius:4px;font-size:0.9375rem;line-height:1.6}
 
   .agent-card{background:var(--white);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow-sm);max-width:92%;overflow:hidden;animation:msgIn .3s ease}
   @keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
   .ac-head{display:flex;align-items:center;gap:10px;padding:14px 20px 0}
-  .ac-icon{width:34px;height:34px;border-radius:10px;background:var(--teal-light);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
-  .ac-title{font-size:15px;font-weight:700;color:var(--navy)}
-  .ac-body{padding:12px 20px 16px;font-size:15px;line-height:1.75;color:#33415C;white-space:pre-wrap}
+  .ac-icon{width:34px;height:34px;border-radius:10px;background:var(--teal-light);display:flex;align-items:center;justify-content:center;font-size:1.0625rem;flex-shrink:0}
+  .ac-title{font-size:0.9375rem;font-weight:700;color:var(--navy)}
+  .ac-body{padding:12px 20px 16px;font-size:0.9375rem;line-height:1.75;color:#33415C;white-space:pre-wrap}
   .ac-body a{color:var(--teal-dark);text-decoration:underline}
-  .ac-src{border-top:1px solid var(--border);padding:9px 20px;font-size:12px;color:var(--gray-light);display:flex;align-items:center;gap:6px}
+  .ac-src{border-top:1px solid var(--border);padding:9px 20px;font-size:0.75rem;color:var(--gray-light);display:flex;align-items:center;gap:6px}
 
-  .yt-link{display:inline-flex;align-items:center;gap:7px;background:#FFF5F5;border:1px solid #FFDADA;color:#C0392B!important;text-decoration:none!important;font-size:13px;font-weight:600;padding:7px 13px;border-radius:10px;margin:4px 4px 0 0;transition:all .18s}
+  .yt-link{display:inline-flex;align-items:center;gap:7px;background:#FFF5F5;border:1px solid #FFDADA;color:#C0392B!important;text-decoration:none!important;font-size:0.8125rem;font-weight:600;padding:7px 13px;border-radius:10px;margin:4px 4px 0 0;transition:all .18s}
   .yt-link:hover{background:#FFECEC;transform:translateY(-1px)}
 
   /* Smart fund card */
   .fund-card{margin:6px 20px 14px;border:1.5px solid var(--border);border-radius:14px;overflow:hidden}
-  .fc-head{background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;padding:12px 18px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:9px}
+  .fc-head{background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;padding:12px 18px;font-size:0.9375rem;font-weight:700;display:flex;align-items:center;gap:9px}
   .fc-rows{padding:6px 18px 12px;background:var(--white)}
-  .fc-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed var(--border);font-size:14px}
+  .fc-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed var(--border);font-size:0.875rem}
   .fc-row:last-child{border-bottom:none}
   .fc-row .k{color:var(--gray)}
   .fc-row .v{font-weight:700;color:var(--navy)}
-  .fc-row .v.gold{color:var(--gold);font-size:17px}
-  .fc-btn{display:block;width:calc(100% - 36px);margin:0 18px 14px;background:var(--teal-light);border:none;border-radius:10px;padding:10px;font-size:13px;font-weight:700;color:var(--teal-dark);transition:background .18s}
+  .fc-row .v.gold{color:var(--gold);font-size:1.0625rem}
+  .fc-btn{display:block;width:calc(100% - 36px);margin:0 18px 14px;background:var(--teal-light);border:none;border-radius:10px;padding:10px;font-size:0.8125rem;font-weight:700;color:var(--teal-dark);transition:background .18s}
   .fc-btn:hover{background:#D5F0F0}
 
   /* Compare table */
   .cmp-wrap{margin:6px 20px 14px;overflow-x:auto;border:1.5px solid var(--border);border-radius:14px}
-  .cmp{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+  .cmp{width:100%;border-collapse:collapse;font-size:0.8438rem;min-width:520px}
   .cmp th{background:var(--navy);color:#fff;padding:11px 12px;font-weight:600;text-align:right;white-space:nowrap}
   .cmp td{padding:11px 12px;border-bottom:1px solid var(--border);text-align:right;background:var(--white)}
   .cmp tr:last-child td{border-bottom:none}
@@ -148,24 +149,31 @@
   .tl-step:last-child{padding-bottom:0}
   .tl-step::before{content:'';position:absolute;right:17px;top:38px;bottom:2px;width:2px;background:var(--teal-light)}
   .tl-step:last-child::before{display:none}
-  .tl-num{width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(43,170,173,.3);z-index:1}
-  .tl-txt{padding-top:7px;font-size:14px;font-weight:600;color:var(--navy)}
+  .tl-num{width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;font-size:0.9375rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(43,170,173,.3);z-index:1}
+  .tl-txt{padding-top:7px;font-size:0.875rem;font-weight:600;color:var(--navy)}
 
   /* City image */
   .city-img{margin:6px 20px 14px;border-radius:14px;overflow:hidden;border:1px solid var(--border)}
   .city-img img{width:100%;height:180px;object-fit:cover;display:block}
-  .city-img .cap{font-size:11px;color:var(--gray-light);padding:6px 12px;background:var(--white)}
+  .city-img .cap{font-size:0.6875rem;color:var(--gray-light);padding:6px 12px;background:var(--white)}
+
+  .chat-top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:760px;width:100%;margin:0 auto;padding:10px 20px 0}
+  .chat-top h2{font-size:0.875rem;font-weight:700;color:var(--gray)}
+  .new-chat{white-space:nowrap;background:var(--white);border:1.5px solid var(--border);border-radius:20px;padding:7px 14px;font-size:0.8125rem;font-weight:600;color:var(--teal-dark)}
+  .chat-a11y{display:none;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;border:none;font-size:1.0625rem;margin-inline-start:auto}
+  @media(max-width:1000px){.chat-a11y{display:block}body.on-chat .a11y-fab{display:none}}
+  .new-chat:hover{border-color:var(--teal);background:var(--teal-light)}
 
   /* Follow-up chips */
   .chips{display:flex;flex-wrap:wrap;gap:8px;max-width:92%}
-  .chip{background:var(--white);border:1.5px solid var(--border);border-radius:20px;padding:8px 16px;font-size:13px;font-weight:600;color:var(--navy);transition:all .18s}
+  .chip{background:var(--white);border:1.5px solid var(--border);border-radius:20px;padding:8px 16px;font-size:0.8125rem;font-weight:600;color:var(--navy);transition:all .18s}
   .chip:hover{border-color:var(--teal);color:var(--teal-dark);background:var(--teal-light);transform:translateY(-1px)}
 
   /* CTA card */
   .cta-card{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%);border-radius:18px;padding:26px;text-align:center;color:#fff;max-width:92%;box-shadow:var(--shadow-lg)}
-  .cta-card h3{font-size:19px;margin-bottom:16px}
+  .cta-card h3{font-size:1.1875rem;margin-bottom:16px}
   .cta-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-  .cta-btn{background:var(--gold);color:var(--navy);border:none;border-radius:12px;padding:11px 20px;font-size:14px;font-weight:700;text-decoration:none;display:inline-block;transition:all .2s}
+  .cta-btn{background:#E8C35A;color:#1B2A4A;border:none;border-radius:12px;padding:11px 20px;font-size:0.875rem;font-weight:700;text-decoration:none;display:inline-block;transition:all .2s}
   .cta-btn:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(201,162,39,.4)}
   .cta-btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3)}
 
@@ -175,7 +183,7 @@
   .typing .dot{width:8px;height:8px;background:var(--teal);border-radius:50%;animation:bounce 1.2s infinite;opacity:.5}
   .typing .dot:nth-child(2){animation-delay:.2s}.typing .dot:nth-child(3){animation-delay:.4s}
   @keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-7px);opacity:1}}
-  .typing .typing-txt{font-size:13px;color:var(--gray);opacity:0;transition:opacity .4s}
+  .typing .typing-txt{font-size:0.8125rem;color:var(--gray);opacity:0;transition:opacity .4s}
   .typing .typing-txt.show{opacity:1}
   /* answer that is still arriving (streaming) */
   .agent-card.live .ac-body::after{content:'';display:inline-block;width:7px;height:1.05em;margin-inline-start:3px;vertical-align:text-bottom;background:var(--teal);border-radius:1px;animation:caret 1s steps(1) infinite}
@@ -185,29 +193,30 @@
   .skip-link{position:absolute;right:-9999px;top:0;background:var(--navy);color:#fff;padding:12px 20px;z-index:999;border-radius:0 0 8px 0;text-decoration:none}
   .skip-link:focus{right:0}
   @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
-  .ai-transparency-note{text-align:center;font-size:11px;color:var(--gray-light);margin-top:9px;opacity:.85}
+  .ai-transparency-note{text-align:center;font-size:0.6875rem;color:var(--gray-light);margin-top:9px;opacity:.85}
   .cookie-bar{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid var(--border);box-shadow:0 -4px 20px rgba(0,0,0,.08);padding:16px 20px;z-index:300;display:none}
   .cookie-bar.show{display:block}
   .cookie-inner{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-  .cookie-txt{font-size:13px;color:var(--gray);line-height:1.6;flex:1;min-width:240px}
+  .cookie-txt{font-size:0.8125rem;color:var(--gray);line-height:1.6;flex:1;min-width:240px}
   .cookie-txt a{color:var(--teal-dark)}
   .cookie-btns{display:flex;gap:8px;flex-shrink:0}
   /* both choices get the same size and weight — no nudging toward "accept" */
-  .cookie-btn{min-width:118px;padding:9px 20px;border-radius:9px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;border:1.5px solid var(--navy);background:#fff;color:var(--navy)}
+  .cookie-btn{min-width:118px;padding:9px 20px;border-radius:9px;font-size:0.8125rem;font-weight:600;font-family:inherit;cursor:pointer;border:1.5px solid var(--navy);background:#fff;color:var(--navy)}
   .cookie-btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
-  .a11y-fab{position:fixed;bottom:16px;inline-start:16px;left:16px;width:46px;height:46px;border-radius:50%;background:var(--teal);color:#fff;border:none;cursor:pointer;font-size:22px;z-index:250;box-shadow:0 3px 12px rgba(0,0,0,.2)}
+  .a11y-fab{position:fixed;bottom:16px;inline-start:16px;left:16px;width:46px;height:46px;border-radius:50%;background:var(--teal);color:#fff;border:none;cursor:pointer;font-size:1.375rem;z-index:250;box-shadow:0 3px 12px rgba(0,0,0,.2)}
   .a11y-panel{position:fixed;bottom:70px;left:16px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.15);padding:12px;z-index:260;display:none;min-width:200px}
   .a11y-panel.show{display:block}
-  .a11y-panel h4{margin:0 0 8px;font-size:14px;color:var(--ink)}
-  .a11y-opt{display:block;width:100%;text-align:right;padding:8px 10px;margin:3px 0;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:13px;font-family:inherit;cursor:pointer;color:var(--ink)}
+  .a11y-panel h4{margin:0 0 8px;font-size:0.875rem;color:var(--ink)}
+  .a11y-opt{display:block;width:100%;text-align:right;padding:8px 10px;margin:3px 0;border:1px solid var(--border);border-radius:8px;background:#fff;font-size:0.8125rem;font-family:inherit;cursor:pointer;color:var(--ink)}
   .a11y-opt:hover{background:#f2fafb}
-  body.a11y-contrast{filter:contrast(1.35)}
+  
   body.a11y-links a{text-decoration:underline !important;font-weight:600 !important}
   :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  h1[tabindex="-1"]:focus-visible,h2[tabindex="-1"]:focus-visible{outline:none} /* headings get focus from code only, for screen readers */
   .ci-inner{max-width:760px;margin:0 auto;position:relative;display:flex;gap:10px;align-items:flex-end}
   .ci-box{flex:1;background:var(--bg);border:2px solid var(--border);border-radius:18px;padding:12px 18px;display:flex;align-items:flex-end;gap:10px;transition:border-color .2s}
   .ci-box:focus-within{border-color:var(--teal)}
-  .ci-box textarea{flex:1;border:none;outline:none;background:transparent;font-family:'Heebo',sans-serif;font-size:15px;color:var(--navy);resize:none;min-height:24px;max-height:110px;line-height:1.5;direction:rtl}
+  .ci-box textarea{flex:1;border:none;outline:none;background:transparent;font-family:'Heebo',sans-serif;font-size:1rem;color:var(--navy);resize:none;min-height:24px;max-height:110px;line-height:1.5;direction:rtl}
   .ci-send{width:42px;height:42px;background:var(--teal);border:none;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .18s}
   .ci-send:hover{background:var(--teal-dark)}
   .ci-send:disabled{background:#C5E5E6;cursor:not-allowed}
@@ -221,63 +230,75 @@
   /* ===== CALCULATOR ===== */
   .calc-wrap{max-width:860px;margin:0 auto;padding:40px 20px 60px}
   .calc-hero{text-align:center;margin-bottom:34px}
-  .calc-hero h2{font-size:28px;font-weight:800;margin-bottom:6px}
-  .calc-hero p{color:var(--gray);font-size:15px}
+  .calc-hero h2{font-size:1.75rem;font-weight:800;margin-bottom:6px}
+  .calc-hero p{color:var(--gray);font-size:0.9375rem}
   .calc-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;margin-bottom:22px}
   .panel{background:var(--white);border:1.5px solid var(--border);border-radius:18px;padding:26px;box-shadow:var(--shadow-sm)}
-  .panel h3{font-size:16px;font-weight:700;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border)}
-  .fld label{display:block;font-size:13px;font-weight:600;color:var(--gray);margin-bottom:8px}
-  .fld input{width:100%;border:1.5px solid var(--border);border-radius:12px;padding:13px 16px;font-size:17px;font-weight:700;font-family:'Heebo',sans-serif;color:var(--navy);outline:none;direction:ltr;text-align:right}
+  .panel h3{font-size:1rem;font-weight:700;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+  .fld label{display:block;font-size:0.8125rem;font-weight:600;color:var(--gray);margin-bottom:8px}
+  .fld input{width:100%;border:1.5px solid var(--border);border-radius:12px;padding:13px 16px;font-size:1.0625rem;font-weight:700;font-family:'Heebo',sans-serif;color:var(--navy);outline:none;direction:ltr;text-align:right}
   .fld input:focus{border-color:var(--teal)}
   .fund-opts{margin-top:20px;display:flex;flex-direction:column;gap:9px}
-  .fopt{display:flex;align-items:center;gap:11px;border:1.5px solid var(--border);border-radius:12px;padding:12px 15px;cursor:pointer;transition:all .18s;background:var(--white)}
+  .fopt{width:100%;text-align:right;color:var(--navy);display:flex;align-items:center;gap:11px;border:1.5px solid var(--border);border-radius:12px;padding:12px 15px;cursor:pointer;transition:all .18s;background:var(--white)}
   .fopt:hover{border-color:var(--teal-light)}
   .fopt.sel{border-color:var(--teal);background:var(--teal-light)}
-  .fopt .fo-icon{font-size:19px}
-  .fopt .fo-name{font-size:14px;font-weight:700;flex:1}
-  .fopt .fo-ret{font-size:13px;font-weight:700;color:var(--gold)}
+  .fopt .fo-icon{font-size:1.1875rem}
+  .fopt .fo-name{font-size:0.875rem;font-weight:700;flex:1}
+  .fopt .fo-ret{font-size:0.8125rem;font-weight:700;color:var(--gold)}
   .res-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px dashed var(--border)}
-  .res-row .k{font-size:14px;color:var(--gray)}
-  .res-row .v{font-size:18px;font-weight:800;color:var(--navy)}
-  .res-row .v.big{font-size:26px;color:var(--gold)}
+  .res-row .k{font-size:0.875rem;color:var(--gray)}
+  .res-row .v{font-size:1.125rem;font-weight:800;color:var(--navy)}
+  .res-row .v.big{font-size:1.625rem;color:var(--gold)}
   .chart{display:flex;align-items:flex-end;gap:7px;height:110px;margin-top:20px;padding-top:10px}
   .bar{flex:1;background:linear-gradient(180deg,var(--teal),var(--teal-dark));border-radius:6px 6px 0 0;position:relative;min-height:8px;transition:height .5s cubic-bezier(.34,1.2,.64,1)}
-  .bar .bl{position:absolute;top:-19px;left:0;right:0;text-align:center;font-size:10px;font-weight:700;color:var(--gray)}
-  .bar .by{position:absolute;bottom:-19px;left:0;right:0;text-align:center;font-size:10px;color:var(--gray-light)}
-  .disclaimer{background:var(--gold-light);border:1px solid #E8D9A8;border-radius:12px;padding:14px 18px;font-size:13px;color:#7A6516;line-height:1.6;margin-bottom:20px}
-  .ask-captain{display:block;margin:0 auto;background:var(--navy);color:#fff;border:none;border-radius:14px;padding:15px 30px;font-size:15px;font-weight:700;transition:all .2s}
+  .bar .bl{position:absolute;top:-19px;left:0;right:0;text-align:center;font-size:0.625rem;font-weight:700;color:var(--gray)}
+  .bar .by{position:absolute;bottom:-19px;left:0;right:0;text-align:center;font-size:0.625rem;color:var(--gray-light)}
+  .min-note{margin-top:10px;font-size:0.8125rem;line-height:1.5;color:#8A2B0E;font-weight:600}
+  .disclaimer{background:var(--gold-light);border:1px solid #E8D9A8;border-radius:12px;padding:14px 18px;font-size:0.8125rem;color:#7A6516;line-height:1.6;margin-bottom:20px}
+  .ask-captain{display:block;margin:0 auto;background:var(--navy);color:#fff;border:none;border-radius:14px;padding:15px 30px;font-size:0.9375rem;font-weight:700;transition:all .2s}
   .ask-captain:hover{background:var(--navy-light);transform:translateY(-2px);box-shadow:var(--shadow-md)}
 
   /* ===== DIALOGS (privacy form, accessibility statement) ===== */
-  .gate-overlay{position:fixed;inset:0;background:rgba(27,42,74,.55);backdrop-filter:blur(4px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+  .gate-overlay{overflow-y:auto;position:fixed;inset:0;background:rgba(27,42,74,.55);backdrop-filter:blur(4px);z-index:200;display:none;align-items:flex-start;justify-content:center;padding:20px}
   .gate-overlay.show{display:flex;animation:screenIn .3s ease}
-  .gate-card{background:var(--white);border-radius:22px;max-width:420px;width:100%;box-shadow:var(--shadow-lg);overflow:hidden}
+  .gate-card{background:var(--white);border-radius:22px;max-width:420px;width:100%;margin:auto;box-shadow:var(--shadow-lg);overflow:hidden}
   .gate-head{background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;padding:24px;text-align:center}
   .gate-head img{width:70px;margin-bottom:8px}
-  .gate-head h3{font-size:19px;font-weight:700}
-  .gate-head p{font-size:13px;opacity:.85;margin-top:5px;line-height:1.5}
+  .gate-head h3{font-size:1.1875rem;font-weight:700}
+  .gate-head p{font-size:0.8125rem;opacity:.85;margin-top:5px;line-height:1.5}
   .gate-body{padding:22px 24px 24px}
   .gate-fld{margin-bottom:14px}
-  .gate-fld label{display:block;font-size:13px;font-weight:600;color:var(--gray);margin-bottom:6px}
-  .gate-fld input{width:100%;border:1.5px solid var(--border);border-radius:12px;padding:12px 15px;font-size:15px;font-family:'Heebo',sans-serif;color:var(--navy);outline:none;direction:rtl}
+  .gate-fld label{display:block;font-size:0.8125rem;font-weight:600;color:var(--gray);margin-bottom:6px}
+  .gate-fld input{width:100%;border:1.5px solid var(--border);border-radius:12px;padding:12px 15px;font-size:0.9375rem;font-family:'Heebo',sans-serif;color:var(--navy);outline:none;direction:rtl}
   .gate-fld input:focus{border-color:var(--teal)}
-  .gate-btn{width:100%;background:var(--teal);color:#fff;border:none;border-radius:13px;padding:14px;font-size:15px;font-weight:700;transition:all .2s}
+  .gate-btn{width:100%;background:var(--teal);color:#fff;border:none;border-radius:13px;padding:14px;font-size:0.9375rem;font-weight:700;transition:all .2s}
   .gate-btn:hover{background:var(--teal-dark)}
 
   /* ===== PRIVACY NOTICE UNDER THE MAIN INPUT (replaces the old registration gate) ===== */
-  .input-notice{max-width:600px;margin:-32px auto 36px;font-size:12px;line-height:1.6;color:var(--gray)}
+  .input-notice{max-width:600px;margin:-32px auto 36px;font-size:0.75rem;line-height:1.6;color:var(--gray)}
   .input-notice a{color:var(--teal-dark);text-decoration:underline}
 
   /* ===== RESPONSIVE ===== */
   @media(max-width:860px){.topics-grid{grid-template-columns:repeat(2,1fr)}.calc-grid{grid-template-columns:1fr}}
   @media(max-width:560px){
     header{padding:0 16px}.logo-img{height:42px}
-    .hero h1{font-size:28px}.hero-captain{width:110px}
-    .topics-grid{gap:10px}.topic-card{padding:16px 10px}.topic-card .t-icon{font-size:24px}
+    .hero h1{font-size:1.75rem}.hero-captain{width:110px}
+    .topics-grid{gap:10px}.topic-card{padding:16px 10px}.topic-card .t-icon{font-size:1.5rem}
     .agent-card,.chips,.cta-card{max-width:100%}
     .captain-mini{display:none}
-    .nav-btn{padding:8px 12px;font-size:13px}
+    .nav-btn{padding:8px 12px;font-size:0.8125rem}
+    .a11y-fab{width:40px;height:40px;font-size:1.1875rem}
+    /* comparison table → one card per track, so nothing is cut off */
+    .cmp-wrap{overflow:visible;border:none;margin:6px 14px 14px}
+    .cmp{min-width:0;display:block}.cmp tbody{display:block}
+    .cmp tr{display:block;border:1.5px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:10px;background:var(--white)}
+    .cmp tr.cmp-head{display:none}
+    .cmp td{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border-bottom:1px dashed var(--border)}
+    .cmp td::before{content:attr(data-l);color:var(--gray);font-weight:400}
+    .cmp td:first-child{background:var(--navy);color:#fff;border-bottom:none}
+    .cmp td:first-child::before{content:none}
   }
+  @media(max-width:360px){.nav-btn{padding:7px 9px;font-size:.75rem}.logo-img{height:34px}.nav-btns{gap:6px}}
 </style>
 </head>
 <body>
@@ -288,9 +309,9 @@
     <button class="nav-btn" id="navCalc" onclick="showScreen('calc')">🧮 מחשבון</button>
     <button class="nav-btn primary" id="navChat" onclick="showScreen('chat')">💬 שיחה עם הקפטן</button>
   </div>
-  <a class="logo-link" onclick="goHome()">
-    <img class="logo-img" src="logo.jpg" alt="Kappa Real Estate Investments">
-  </a>
+  <button class="logo-link" onclick="goHome()" aria-label="Kappa Real Estate Investments, חזרה לדף הבית">
+    <img class="logo-img" src="logo.jpg" alt="">
+  </button>
 </header>
 
 <!-- ============ LANDING ============ -->
@@ -302,7 +323,7 @@
       <div class="sub">העוזר החכם של קאפה השקעות נדל"ן</div>
       <p class="desc">שאל כל שאלה על מסלולי השקעה, תשואות צפויות, מיסוי, ביטחונות, תהליך ההשקעה ושוק הנדל"ן בקליבלנד — וקבל תשובה מיידית ומבוססת.</p>
       <div class="main-input-wrap">
-        <input class="main-input" id="mainInput" aria-label="שאל את קפטן קאפה" placeholder="מה תרצה לדעת?" onkeydown="if(event.key==='Enter')startChat()">
+        <input class="main-input" id="mainInput" maxlength="1500" aria-label="שאל את קפטן קאפה" placeholder="מה תרצה לדעת?" onkeydown="if(event.key==='Enter')startChat()">
         <button class="main-send" onclick="startChat()" aria-label="שלח שאלה והתחל שיחה"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
       </div>
       <p class="input-notice">השימוש בקפטן קאפה הוא מרצון. השאלות שלך נשמרות ומעובדות באמצעות מערכות בינה מלאכותית ותשתיות ענן, לרבות ספקים מחוץ לישראל, כדי לענות לך ולשפר את השירות. מומלץ לא לשתף בשיחה מידע אישי רגיש.
@@ -324,8 +345,8 @@
     <div class="section-label">שאלות פופולריות</div>
     <div class="sq-list">
       <button class="sq-item" onclick="askFromLanding('מה התשואה השנתית הצפויה?','popular_question')">מה התשואה השנתית הצפויה? <span class="arrow">←</span></button>
-      <button class="sq-item" onclick="askFromLanding('למה קאפה משקיעה דווקא בקליבלנד?','popular_question')">למה קאפה משקיעה דווקא בקליבלנד? <span class="arrow">←</span></button>
-      <button class="sq-item" onclick="askFromLanding('איך אפשר לצאת מההשקעה?','popular_question')">איך אפשר לצאת מההשקעה? <span class="arrow">←</span></button>
+      <button class="sq-item" onclick="askFromLanding('אפשר להשקיע כזוג או דרך חברה?','popular_question')">אפשר להשקיע כזוג או דרך חברה? <span class="arrow">←</span></button>
+      <button class="sq-item" onclick="askFromLanding('כמה זמן לוקח מההחלטה להשקיע ועד שהכסף מושקע?','popular_question')">כמה זמן לוקח מההחלטה להשקיע ועד שהכסף מושקע? <span class="arrow">←</span></button>
       <button class="sq-item" onclick="askFromLanding('אילו מיסים משלם משקיע ישראלי?','popular_question')">אילו מיסים משלם משקיע ישראלי? <span class="arrow">←</span></button>
       <button class="sq-item" onclick="askFromLanding('איך עובד מסלול מולטי סינגל?','popular_question')">איך עובד מסלול מולטי סינגל? <span class="arrow">←</span></button>
       <button class="sq-item" onclick="askFromLanding('מה הסכום המינימלי להשקעה?','popular_question')">מה הסכום המינימלי להשקעה? <span class="arrow">←</span></button>
@@ -346,6 +367,7 @@
 
 <!-- ============ CHAT ============ -->
 <div class="screen" id="screen-chat">
+  <div class="chat-top"><h2>שיחה עם קפטן קאפה</h2><button class="chat-a11y" id="chatA11y" onclick="toggleA11y()" aria-expanded="false" aria-controls="a11yPanel" aria-label="תפריט נגישות">♿</button><button class="new-chat" id="newChatBtn" onclick="newConversation()" hidden>שיחה חדשה</button></div>
   <div class="chat-body" id="chatBody">
     <div class="chat-inner" id="chatInner" role="log" aria-live="polite" aria-relevant="additions text" aria-label="שיחה עם קפטן קאפה"></div>
   </div>
@@ -354,7 +376,7 @@
     <div class="ci-inner">
       <button class="ci-send" id="sendBtn" onclick="sendMessage()" aria-label="שלח הודעה"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
       <div class="ci-box">
-        <textarea id="chatInput" rows="1" aria-label="הקלד/י את שאלתך" placeholder="שאל את קפטן קאפה כל שאלה..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}" oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,110)+'px'"></textarea>
+        <textarea id="chatInput" rows="1" maxlength="1500" aria-label="הקלד/י את שאלתך" placeholder="שאל את קפטן קאפה כל שאלה..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}" oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,110)+'px'"></textarea>
       </div>
     </div>
     <div class="ai-transparency-note">🤖 התשובות נוצרות באמצעות מערכת בינה מלאכותית · השיחה נשמרת לצורך מתן השירות ושיפורו
@@ -379,21 +401,22 @@
           <label for="calcAmount">סכום השקעה ($)</label>
           <input type="text" id="calcAmount" value="100,000" oninput="formatAmount(this);calc()">
         </div>
-        <div class="fund-opts" id="fundOpts"></div>
+        <p class="min-note" id="minNote" role="status" hidden></p>
+        <div class="fund-opts" id="fundOpts" role="group" aria-label="בחירת מסלול השקעה"></div>
         <div id="reinvestWrap" style="margin-top:16px;display:none">
-          <label style="display:flex;align-items:center;gap:9px;cursor:pointer;background:var(--teal-light);border-radius:12px;padding:12px 14px;font-size:13px;font-weight:600;color:var(--teal-dark)">
+          <label style="display:flex;align-items:center;gap:9px;cursor:pointer;background:var(--teal-light);border-radius:12px;padding:12px 14px;font-size:0.8125rem;font-weight:600;color:var(--teal-dark)">
             <input type="checkbox" id="reinvestChk" onchange="calc();track('calc_reinvest_toggle',{on:this.checked})" style="width:18px;height:18px;accent-color:var(--teal)">
             השקע מחדש את התקבולים הרבעוניים (ריבית דריבית)
           </label>
-          <div style="font-size:11.5px;color:var(--gray);padding:6px 4px 0;line-height:1.5">התשואה השוטפת (~6.5%) ניתנת להשקעה חוזרת לבחירתך. עליית הערך הצפויה (~6.5%) מצטברת באופן עצמאי בכל מקרה, בהתאם לשווי הנכסים.</div>
+          <div style="font-size:0.7188rem;color:var(--gray);padding:6px 4px 0;line-height:1.5">התשואה השוטפת (כ-6.5%) ניתנת להשקעה חוזרת לבחירתך. עליית הערך הצפויה (כ-6.5%) מצטברת באופן עצמאי בכל מקרה, בהתאם לשווי הנכסים.</div>
         </div>
-        <div id="fixedNote" style="margin-top:16px;display:none;background:var(--gold-light);border-radius:12px;padding:12px 14px;font-size:13px;color:#7A6516;font-weight:600">
+        <div id="fixedNote" style="margin-top:16px;display:none;background:var(--gold-light);border-radius:12px;padding:12px 14px;font-size:0.8125rem;color:#7A6516;font-weight:600">
           🔒 מסלול זה מציע תשואה קבועה ומובטחת מראש — אינה משתערכת ואינה תלויה בתוצאות עסקיות.
         </div>
       </div>
       <div class="panel">
         <h3>תוצאות</h3>
-        <div class="res-row"><span class="k" id="rRetLabel">תשואה שנתית צפויה</span><span class="v big" id="rRet">~13%</span></div>
+        <div class="res-row"><span class="k" id="rRetLabel">תשואה שנתית צפויה</span><span class="v big" id="rRet">כ-13%</span></div>
         <div class="res-row"><span class="k">רווח שנתי משוער</span><span class="v" id="rProfit">$13,000</span></div>
         <div class="res-row"><span class="k">אופק השקעה</span><span class="v" id="rYears">5 שנים</span></div>
         <div class="res-row" style="border-bottom:none"><span class="k" id="rTotalLabel">שווי משוער בתום התקופה</span><span class="v" id="rTotal">$184,244</span></div>
@@ -414,7 +437,7 @@
     <div class="gate-body">
       <div class="gate-fld">
         <label for="privReqType">סוג הבקשה</label>
-        <select id="privReqType" style="width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font-size:15px;font-family:inherit;background:var(--white);color:var(--ink)">
+        <select id="privReqType" style="width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font-size:0.9375rem;font-family:inherit;background:var(--white);color:var(--ink)">
           <option value="עיון במידע">עיון במידע שנשמר עליי</option>
           <option value="תיקון מידע">תיקון מידע שגוי</option>
           <option value="מחיקת מידע">מחיקת המידע שלי</option>
@@ -431,17 +454,17 @@
       </div>
       <div class="gate-fld">
         <label for="privDetails">פרטים נוספים (לא חובה)</label>
-        <textarea id="privDetails" rows="3" placeholder="פירוט הבקשה..." style="width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font-size:15px;font-family:inherit;resize:vertical"></textarea>
+        <textarea id="privDetails" rows="3" placeholder="פירוט הבקשה..." style="width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font-size:0.9375rem;font-family:inherit;resize:vertical"></textarea>
       </div>
       <button class="gate-btn" id="privSendBtn" onclick="sendPrivacyRequest()">שלח בקשה</button>
-      <div id="privStatus" role="status" aria-live="polite" style="text-align:center;margin-top:10px;font-size:13px;line-height:1.5;min-height:18px"></div>
-      <div style="text-align:center;margin-top:12px;font-size:12px;color:var(--gray);line-height:1.6">
+      <div id="privStatus" role="status" aria-live="polite" style="text-align:center;margin-top:10px;font-size:0.8125rem;line-height:1.5;min-height:18px"></div>
+      <div style="text-align:center;margin-top:12px;font-size:0.75rem;color:var(--gray);line-height:1.6">
         אם השליחה נכשלה, ניתן לפנות ישירות אל<br>
         <span id="privFallbackEmail" style="direction:ltr;display:inline-block;color:var(--teal-dark);font-weight:600">ofer@kappainv.com</span>
-        <button onclick="copyPrivEmail()" style="margin-inline-start:6px;background:none;border:1px solid var(--border);border-radius:7px;padding:2px 9px;font-size:11px;cursor:pointer;color:var(--teal-dark)">העתק</button>
-        <span id="privCopyMsg" style="color:#1e9e5a;font-size:11px;margin-inline-start:5px"></span>
+        <button onclick="copyPrivEmail()" style="margin-inline-start:6px;background:none;border:1px solid var(--border);border-radius:7px;padding:2px 9px;font-size:0.6875rem;cursor:pointer;color:var(--teal-dark)">העתק</button>
+        <span id="privCopyMsg" style="color:#1e9e5a;font-size:0.6875rem;margin-inline-start:5px"></span>
       </div>
-      <button onclick="closePrivacyForm()" style="width:100%;margin-top:14px;background:none;border:none;color:var(--gray);font-size:13px;cursor:pointer;text-decoration:underline">סגור</button>
+      <button onclick="closePrivacyForm()" style="width:100%;margin-top:14px;background:none;border:none;color:var(--gray);font-size:0.8125rem;cursor:pointer;text-decoration:underline">סגור</button>
     </div>
   </div>
 </div>
@@ -508,14 +531,14 @@ function stopGA(){
 }
 function setConsent(c){
   saveConsent(c);
-  document.getElementById('cookieBar').classList.remove('show');
+  document.getElementById('cookieBar').classList.remove('show');placeFab();
   if(c==='all')loadGA(); else stopGA();
 }
 function showCookieBar(){
   document.getElementById('cookieTxtAnalytics').hidden=!ANALYTICS_ON;
   document.getElementById('cookieBtnsAnalytics').hidden=!ANALYTICS_ON;
   document.getElementById('cookieBtnsNotice').hidden=ANALYTICS_ON;
-  document.getElementById('cookieBar').classList.add('show');
+  document.getElementById('cookieBar').classList.add('show');placeFab();
 }
 function openCookieSettings(){
   showCookieBar();
@@ -594,7 +617,7 @@ var a11yStep=0;
 function toggleA11y(){
   var p=document.getElementById('a11yPanel'),f=document.getElementById('a11yFab');
   var open=p.classList.toggle('show');
-  f.setAttribute('aria-expanded',open?'true':'false');
+  f.setAttribute('aria-expanded',open?'true':'false');document.getElementById('chatA11y').setAttribute('aria-expanded',open?'true':'false');
   if(open){var b=p.querySelector('.a11y-opt'); if(b)b.focus();}
 }
 function a11yFont(dir){
@@ -642,7 +665,7 @@ async function sendPrivacyRequest(){
   const name=document.getElementById('privName').value.trim();
   const email=document.getElementById('privEmail').value.trim();
   const details=document.getElementById('privDetails').value.trim();
-  if(!email){st.style.color='#c0392b';st.textContent='נא להזין אימייל כדי שנוכל לאתר את המידע שלך.';return;}
+  if(!/^\S+@\S+\.\S+$/.test(email)){st.style.color='#c0392b';st.textContent='נא להזין כתובת אימייל תקינה כדי שנוכל לאתר את המידע שלך.';return;}
   btn.disabled=true;const orig=btn.textContent;btn.textContent='שולח...';
   st.style.color='var(--gray)';st.textContent='';
   try{
@@ -763,7 +786,7 @@ const OVERVIEW_RE=/(בכל מסלול|כל המסלולים|כל מסלול|בי
 /* The question is about tracks or returns in general → the tracks named in the answer may be shown. */
 const TRACKISH_RE=/מסלול|תשוא/;
 /* Answers that carry no information from the knowledge base: no cards, no "source" line. */
-const FALLBACK_RE=/^\s*(אין לי מידע|אין לי נתונים|יש כרגע עיכוב|נתקלנו בבעיית|מצטער, לא הצלחתי)/;
+const FALLBACK_RE=/^\s*(אין לי מידע|אין לי נתונים|יש כרגע עיכוב|נתקלנו בבעיית|מצטער, לא הצלחתי|אני עוזר בשאלות על השקעות|איני יכול ל(?:חשוף|שתף))/;
 
 const FOLLOWUPS={
   'תשואות':['מה רמות הסיכון בכל מסלול?','השווה בין כל המסלולים','איזה מסלול מאפשר ריבית דריבית?','מה ההבדל בין תשואה מובטחת לצפויה?'],
@@ -791,20 +814,72 @@ function showScreen(name){
   },60);
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById('screen-'+name).classList.add('active');
+  document.body.classList.toggle('on-chat',name==='chat');
   window.scrollTo(0,0);
+  if(name==='chat'&&!document.getElementById('chatInner').children.length)showWelcome();
+  try{sessionStorage.setItem('kappa_screen',name);}catch(e){}
+  placeFab();
 }
-function goHome(){
+/* The logo only goes back to the home screen; the conversation stays until "שיחה חדשה". */
+function goHome(){showScreen('landing');}
+function newConversation(){
+  cancelCurrent();
   if(questionCount>0)track('new_conversation',{previous_questions:questionCount});
-  questionCount=0;
+  questionCount=0;answerCount=0;ctaShown=false;history_=[];
   sid='sess_'+Math.random().toString(36).substr(2,9)+'_'+Date.now();
   askedSet.clear();
+  try{sessionStorage.removeItem('kappa_chat');}catch(e){}
   document.getElementById('chatInner').innerHTML='';
-  showScreen('landing');
+  document.getElementById('newChatBtn').hidden=true;
+  showWelcome();
+  document.getElementById('chatInput').focus();
+}
+/* First thing a visitor sees in an empty chat: who this is and what can be asked. */
+const WELCOME_QS=['ספר לי על מסלולי ההשקעה של קאפה','מה הסכום המינימלי להשקעה?','אילו ביטחונות יש לי כמשקיע?','איך מתבצע תהליך ההצטרפות?'];
+function showWelcome(){
+  const inner=document.getElementById('chatInner');
+  if(inner.querySelector('.welcome'))return;
+  const w=el(`<div class="agent-card welcome"><div class="ac-head"><div class="ac-icon">🧭</div><div class="ac-title">קפטן קאפה</div></div>
+    <div class="ac-body">שלום, אני קפטן קאפה, העוזר הדיגיטלי של קאפה. אפשר לשאול אותי על מסלולי ההשקעה, תשואות, ביטחונות, מיסוי ותהליך ההצטרפות.</div></div>`);
+  const chips=el(`<div class="chips welcome">`+WELCOME_QS.map(q=>`<button class="chip">${q}</button>`).join('')+`</div>`);
+  chips.querySelectorAll('.chip').forEach(c=>c.onclick=()=>submitQuestion(c.textContent,'welcome_chip'));
+  inner.appendChild(w);inner.appendChild(chips);
+}
+/* On narrow screens keep the accessibility button above the input bar / cookie bar, so it covers nothing clickable. */
+function placeFab(){
+  const fab=document.getElementById('a11yFab'),panel=document.getElementById('a11yPanel');
+  if(!fab)return;
+  let base=0;
+  const cookie=document.getElementById('cookieBar');
+  if(cookie.classList.contains('show'))base=cookie.offsetHeight;
+  else if(currentScreen==='chat'&&window.innerWidth<=1000)base=document.querySelector('.chat-input-bar').offsetHeight;
+  fab.style.bottom=(base+(base?10:16))+'px';
+  panel.style.bottom=(base+(base?10:16)+54)+'px';
+}
+window.addEventListener('resize',placeFab);
+/* Keep the conversation through a page refresh (this tab only, up to 24 hours). */
+let history_=[];
+function saveChat(){
+  try{sessionStorage.setItem('kappa_chat',JSON.stringify({sid:sid,t:Date.now(),items:history_.slice(-30),cta:ctaShown}));}catch(e){}
+}
+function restoreChat(){
+  let d=null,screen_='landing';
+  try{d=JSON.parse(sessionStorage.getItem('kappa_chat')||'null');screen_=sessionStorage.getItem('kappa_screen')||'landing';}catch(e){}
+  if(d&&d.items&&d.items.length&&Date.now()-d.t<864e5){
+    sid=d.sid;history_=d.items;questionCount=d.items.length;
+    d.items.forEach((it,i)=>{
+      askedSet.add(normQ(it.q));addUserMsg(it.q);
+      addAgentAnswer(it.q,it.a,null,{restored:true,last:i===d.items.length-1});
+    });
+    ctaShown=!!d.cta;
+    document.getElementById('newChatBtn').hidden=false;
+  }
+  if(screen_!=='landing'&&document.getElementById('screen-'+screen_)){showScreen(screen_);if(screen_==='chat')scrollBottom();}
 }
 window.addEventListener('load',()=>{
   const c=document.getElementById('heroCaptain');
   c.classList.add('wave');setTimeout(()=>c.classList.remove('wave'),1500);
-  buildFundOpts();calc();
+  buildFundOpts();calc();restoreChat();placeFab();
 });
 
 /* ================= LANDING → CHAT ================= */
@@ -812,13 +887,13 @@ function startChat(){
   const v=document.getElementById('mainInput').value.trim();
   if(!v)return;
   document.getElementById('mainInput').value='';
-  showScreen('chat');
-  submitQuestion(v,'landing_input');
+  askFromLanding(v,'landing_input');
 }
-function askFromLanding(q,source){showScreen('chat');submitQuestion(q,source||'landing');}
+function askFromLanding(q,source){cancelCurrent();submitQuestion(q,source||'landing');showScreen('chat');scrollBottom();}
 function showContactCTA(){
-  showScreen('chat');
+  document.querySelectorAll('.welcome').forEach(n=>n.remove());
   addUserMsg('אשמח לתאם שיחה');
+  showScreen('chat');
   addCTA('contact_card');
 }
 
@@ -872,17 +947,24 @@ function pickFunds(userQ,answer){
   return {};
 }
 function linkify(text){
+  /* one pass over URLs, emails and Israeli mobile numbers; trailing punctuation stays outside the link */
   return text
-    .replace(/(https?:\/\/[^\s|,)]+)/g,url=>{
-      if(url.includes('youtube.com')||url.includes('youtu.be'))
-        return `<a class="yt-link" href="${url}" target="_blank" rel="noopener">▶ צפה בהמלצת משקיע</a>`;
-      return `<a href="${url}" target="_blank" rel="noopener">${url}</a>`;
+    .replace(/(https?:\/\/[^\s|,)]+)|([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|(\b05\d-?\d{7}\b)/g,(m,url,mail,tel)=>{
+      if(mail)return `<a data-cta="email_in_answer" href="mailto:${mail}">${mail}</a>`;
+      if(tel)return `<a data-cta="phone_in_answer" href="tel:${tel.replace('-','')}" style="white-space:nowrap;direction:ltr;unicode-bidi:isolate">${tel}</a>`;
+      const tail=(url.match(/[.!?;:'"״]+$/)||[''])[0];
+      const u=tail?url.slice(0,-tail.length):url;
+      if(u.includes('youtube.com')||u.includes('youtu.be'))
+        return `<a class="yt-link" href="${u}" target="_blank" rel="noopener">▶ צפה בהמלצת משקיע</a>${tail}`;
+      if(u.includes('calendly.com'))
+        return `<a href="${u}" target="_blank" rel="noopener">קביעת פגישה ביומן</a>${tail}`;
+      return `<a href="${u}" target="_blank" rel="noopener">${u}</a>${tail}`;
     })
-    .replace(/\s*\|\s*/g,' ');
+    .replace(/\s*\|\s*/g,' · ');
 }
 function fundCardHTML(key){
   const f=FUNDS[key];
-  const retLabel=f.fixed?`${f.ret}% <span style="font-size:11px;font-weight:600">(מובטחת)</span>`:`~${f.ret}%`;
+  const retLabel=f.fixed?`${f.ret}% <span style="font-size:0.6875rem;font-weight:600">(מובטחת)</span>`:`כ-${f.ret}%`;
   const note=f.reinvest
     ? '💡 ניתן לבחור להשקיע מחדש את התקבולים הרבעוניים וליהנות מריבית דריבית'
     : (f.fixed ? '💡 תשואה קבועה ומובטחת מראש — לא משתערכת, ללא אפשרות ריבית דריבית' : '💡 מסלול חד-פעמי ללא תקבולים שוטפים להשקעה מחדש');
@@ -894,17 +976,17 @@ function fundCardHTML(key){
       <div class="fc-row"><span class="k">רמת סיכון</span><span class="v">${f.risk}</span></div>
       <div class="fc-row"><span class="k">השקעה מינימלית</span><span class="v">${f.min}</span></div>
     </div>
-    <div style="padding:0 18px 14px;font-size:12.5px;color:var(--gray);line-height:1.6">${note}</div>
+    <div style="padding:0 18px 14px;font-size:0.7812rem;color:var(--gray);line-height:1.6">${note}</div>
     <button class="fc-btn" data-fund="${key}">שאל עוד על המסלול</button>
   </div>`;
 }
 function compareTableHTML(keys){
   const rows=keys.map(k=>{const f=FUNDS[k];
-    const retLabel=f.fixed?`<span class="gold">${f.ret}% (מובטחת)</span>`:`<span class="gold">~${f.ret}%</span>`;
+    const retLabel=f.fixed?`<span class="gold">${f.ret}% (מובטחת)</span>`:`<span class="gold">כ-${f.ret}%</span>`;
     const reinvestLabel=f.reinvest?'✅ כן':'—';
-    return `<tr><td><b>${f.icon} ${f.name}</b></td><td>${retLabel}</td><td>${f.years} שנים</td><td>${f.risk}</td><td>${reinvestLabel}</td><td>${f.min}</td></tr>`;}).join('');
+    return `<tr><td data-l="מסלול"><b>${f.icon} ${f.name}</b></td><td data-l="תשואה">${retLabel}</td><td data-l="אופק">${f.years} שנים</td><td data-l="סיכון">${f.risk}</td><td data-l="ריבית דריבית">${reinvestLabel}</td><td data-l="מינימום">${f.min}</td></tr>`;}).join('');
   return `<div class="cmp-wrap"><table class="cmp">
-    <tr><th>מסלול</th><th>תשואה</th><th>אופק</th><th>סיכון</th><th>ריבית דריבית</th><th>מינימום</th></tr>${rows}</table></div>`;
+    <tr class="cmp-head"><th>מסלול</th><th>תשואה</th><th>אופק</th><th>סיכון</th><th>ריבית דריבית</th><th>מינימום</th></tr>${rows}</table></div>`;
 }
 function timelineHTML(){
   const steps=['שיחת היכרות והתאמת מסלול','חתימה על הסכמי השקעה','העברת כספי ההשקעה','הצטרפות רשמית כמשקיע','עדכונים ודיווחים רבעוניים'];
@@ -917,7 +999,8 @@ function cityImgHTML(){
 const FUND_PRIORITY=['multi','brick','flip','loan'];
 function sortByPriority(keys){return keys.slice().sort((a,b)=>FUND_PRIORITY.indexOf(a)-FUND_PRIORITY.indexOf(b));}
 
-function addAgentAnswer(userQ,answer,liveNode){
+function addAgentAnswer(userQ,answer,liveNode,opt){
+  opt=opt||{};
   /* liveNode: the card that showed the answer while it was streaming in.
      It is swapped in place for the final rich card, keeping the reader's scroll position. */
   const replacing=!!(liveNode&&liveNode.isConnected);
@@ -929,7 +1012,7 @@ function addAgentAnswer(userQ,answer,liveNode){
 
   let inner='';
   if(pick.table) inner+=compareTableHTML(pick.table);
-  else if(pick.card) inner+=`<div style="margin:14px 20px 0;font-size:12px;font-weight:600;color:var(--gray)">📌 לדוגמה, כך נראית אפשרות השקעה:</div>`+fundCardHTML(pick.card);
+  else if(pick.card) inner+=`<div style="margin:14px 20px 0;font-size:0.75rem;font-weight:600;color:var(--gray)">📌 לדוגמה, כך נראית אפשרות השקעה:</div>`+fundCardHTML(pick.card);
   if(!isFallback&&topic.timeline) inner+=timelineHTML();
   if(!isFallback&&topic.img) inner+=cityImgHTML();
 
@@ -945,7 +1028,11 @@ function addAgentAnswer(userQ,answer,liveNode){
 
   const meetingIntentNow = INTENT_RE.test(userQ) && !ctaShown;
 
-  if(!meetingIntentNow){
+  if(opt.error){
+    const rc=el(`<div class="chips"><button class="chip">↻ נסה שוב</button></div>`);
+    rc.firstChild.onclick=()=>{rc.remove();submitQuestion(userQ,'retry');};
+    document.getElementById('chatInner').appendChild(rc);
+  }else if(!meetingIntentNow&&!(opt.restored&&!opt.last)){
     const fups=(FOLLOWUPS[topic.title]||FOLLOWUPS['default']).filter(f=>!askedSet.has(normQ(f)));
     const shown=fups.slice(0,3);
     const chips=el(`<div class="chips">`+shown.map(f=>`<button class="chip">${f}</button>`).join('')+`</div>`);
@@ -953,7 +1040,8 @@ function addAgentAnswer(userQ,answer,liveNode){
     if(shown.length) document.getElementById('chatInner').appendChild(chips);
   }
 
-  answerCount++;
+  if(opt.restored){answerCount++;return;}
+  if(!opt.error)answerCount++;
   if(!ctaShown && (meetingIntentNow || answerCount>=4)){addCTA(meetingIntentNow?'intent':'after_4_answers');ctaShown=true;}
   if(replacing) body.scrollTop=keepScroll; /* reader already saw the top of this answer while it streamed */
   else scrollToMsgTop(card);
@@ -965,7 +1053,7 @@ function addCTA(trigger){
   const c=el(`<div class="cta-card">
     <h3>📅 נשמע שאתה בכיוון! נתאם שיחת היכרות קצרה?</h3>
     <div class="cta-btns">
-      <a class="cta-btn" data-cta="calendly" href="https://calendly.com/ofer-kappainv/30min" target="_blank">📅 קבע פגישה עכשיו</a>
+      <a class="cta-btn" data-cta="calendly" href="https://calendly.com/ofer-kappainv/30min" target="_blank" rel="noopener">📅 קבע פגישה עכשיו</a>
       <a class="cta-btn ghost" data-cta="email" href="mailto:ofer@kappainv.com?subject=תיאום שיחת היכרות - קפטן קאפה&body=היי, שוחחתי עם קפטן קאפה ואשמח לתאם שיחת היכרות קצרה.">📩 במייל</a>
       <a class="cta-btn ghost" data-cta="phone" href="tel:0542376933">📞 054-2376933</a>
     </div>
@@ -1054,10 +1142,16 @@ function setMini(state){
 }
 
 /* Where a question came from. Preset sources send our own button text to analytics; typed questions send only their topic. */
-const PRESET_SOURCES={topic_card:1,popular_question:1,followup_chip:1,fund_card:1};
+const PRESET_SOURCES={welcome_chip:1,topic_card:1,popular_question:1,followup_chip:1,fund_card:1};
+/* Stops the answer in progress. Whatever already arrived stays on screen; late chunks are ignored. */
+let current=null;
+const NO_DATA_MS=45000; /* give up when the server sends nothing for this long */
+function cancelCurrent(){if(current){const c=current;current=null;c.cancel();}}
 async function submitQuestion(text,source){
-  if(busy)return;
+  if(busy)return false;
   busy=true;
+  document.querySelectorAll('.welcome').forEach(n=>n.remove());
+  document.getElementById('newChatBtn').hidden=false;
   questionCount++;
   if(questionCount===1)rememberSession(sid);
   const qn=questionCount, qTopic=(topicOf(text)||{title:'כללי'}).title;
@@ -1072,7 +1166,15 @@ async function submitQuestion(text,source){
   const log=document.getElementById('chatInner');
   let live=null,frame=0,pending='',settled=false;
   const paint=()=>{frame=0;if(live)live.querySelector('.ac-body').textContent=pending;};
+  const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+  let watchdog=0,timedOut=false;
+  const alive=()=>{clearTimeout(watchdog);watchdog=setTimeout(()=>{timedOut=true;settle(live&&pending.trim()?pending+'\n\n(התשובה נקטעה באמצע, אפשר לשאול שוב)':null,new Error('timeout'));if(ctrl)ctrl.abort();},NO_DATA_MS);};
+  const release=()=>{clearTimeout(watchdog);if(frame){cancelAnimationFrame(frame);frame=0;}log.removeAttribute('aria-busy');busy=false;document.getElementById('sendBtn').disabled=false;if(current===me)current=null;};
+  const me={cancel(){if(settled)return;settled=true;release();hideTyping();setMini(null);if(live)live.classList.remove('live');if(ctrl)ctrl.abort();}};
+  current=me;
   const onDelta=t=>{
+    if(settled)return;
+    alive();
     pending=t;
     if(!live){
       ttft=Math.round(performance.now()-t0);
@@ -1085,22 +1187,21 @@ async function submitQuestion(text,source){
   };
   const settle=(reply,err)=>{
     if(settled)return;settled=true;
-    if(frame){cancelAnimationFrame(frame);frame=0;}
+    release();
     hideTyping();
     const totalMs=Math.round(performance.now()-t0);
     if(reply){
       const pk=pickFunds(text,reply);
       track('answer_received',{topic:qTopic,question_number:qn,ttft_ms:ttft||totalMs,total_ms:totalMs,
         fallback:FALLBACK_RE.test(reply),fund_display:pk.table?'table':(pk.card?'card':'none')});
-    }else track('answer_error',{topic:qTopic,question_number:qn,reason:err?'connection':'empty',total_ms:totalMs});
-    if(reply){addAgentAnswer(text,reply,live);setMini('speaking');setTimeout(()=>setMini(null),2000);}
-    else if(err&&!live){addAgentAnswer(text,'נתקלנו בבעיית חיבור זמנית. נסה שוב בעוד רגע, או פנה אלינו ישירות: ofer@kappainv.com | 054-2376933');setMini(null);}
-    else{addAgentAnswer(text,'מצטער, לא הצלחתי לקבל תשובה כרגע. נסה שוב או פנה אלינו: ofer@kappainv.com',live);setMini(null);}
-    log.removeAttribute('aria-busy');
-    busy=false;document.getElementById('sendBtn').disabled=false;
+    }else track('answer_error',{topic:qTopic,question_number:qn,reason:timedOut?'timeout':(err?'connection':'empty'),total_ms:totalMs});
+    if(reply){history_.push({q:text,a:reply});addAgentAnswer(text,reply,live);saveChat();setMini('speaking');setTimeout(()=>setMini(null),2000);}
+    else if(err&&!live){addAgentAnswer(text,'נתקלנו בבעיית חיבור זמנית. נסה שוב בעוד רגע, או פנה אלינו ישירות: ofer@kappainv.com | 054-2376933',null,{error:true});setMini(null);}
+    else{addAgentAnswer(text,'מצטער, לא הצלחתי לקבל תשובה כרגע. נסה שוב או פנה אלינו: ofer@kappainv.com',live,{error:true});setMini(null);}
   };
+  alive();
   try{
-    const r=await fetch(WEBHOOK,{method:'POST',headers:{'Content-Type':'application/json'},
+    const r=await fetch(WEBHOOK,{method:'POST',signal:ctrl?ctrl.signal:undefined,headers:{'Content-Type':'application/json'},
       body:JSON.stringify({action:'sendMessage',sessionId:sid,chatInput:text,userName:lead.name||'',userEmail:lead.email||'',isNewLead:false,marketingConsent:lead.marketingConsent===true})});
     if(!r.ok)throw new Error('HTTP '+r.status);
     await readReply(r,onDelta,settle);
@@ -1108,10 +1209,12 @@ async function submitQuestion(text,source){
     settle(null,e);
   }
   settle(null,null); /* safety net — no-op if already settled */
+  return true;
 }
 function sendMessage(){
   const i=document.getElementById('chatInput');
   const v=i.value.trim();if(!v)return;
+  if(busy)return; /* keep the text in the box until the current answer is done */
   i.value='';i.style.height='auto';
   submitQuestion(v,'chat_input');
 }
@@ -1121,9 +1224,9 @@ let selFund='multi';
 function buildFundOpts(){
   const w=document.getElementById('fundOpts');w.innerHTML='';
   for(const key in FUNDS){const f=FUNDS[key];
-    const o=el(`<div class="fopt ${key===selFund?'sel':''}" data-k="${key}">
-      <span class="fo-icon">${f.icon}</span><span class="fo-name">${f.name}</span><span class="fo-ret">${f.fixed?'':'~'}${f.ret}%</span></div>`);
-    o.onclick=()=>{selFund=key;buildFundOpts();calc();track('calc_fund_select',{fund:key});};
+    const o=el(`<button type="button" class="fopt ${key===selFund?'sel':''}" data-k="${key}" aria-pressed="${key===selFund}">
+      <span class="fo-icon">${f.icon}</span><span class="fo-name">${f.name}</span><span class="fo-ret">${f.fixed?'':'כ-'}${f.ret}%</span></button>`);
+    o.onclick=()=>{selFund=key;buildFundOpts();calc();w.querySelector('.sel').focus();track('calc_fund_select',{fund:key});};
     w.appendChild(o);}
 }
 function formatAmount(inp){
@@ -1160,8 +1263,13 @@ function calc(){
   const doCompound=f.reinvest && chk.checked;
 
   document.getElementById('rRetLabel').textContent=f.fixed?'תשואה שנתית מובטחת':'תשואה שנתית צפויה';
-  document.getElementById('rRet').textContent=(f.fixed?f.ret:'~'+f.ret)+'%';
+  document.getElementById('rRet').textContent=(f.fixed?f.ret:'כ-'+f.ret)+'%';
   document.getElementById('rTotalLabel').textContent=doCompound?'שווי בתום התקופה (ריבית דריבית רבעונית)':'שווי משוער בתום התקופה';
+
+  const minAmt=parseInt(f.min.replace(/[^\d]/g,''),10);
+  const minNote=document.getElementById('minNote');
+  minNote.hidden=amt>=minAmt;
+  minNote.textContent=amt>=minAmt?'':`הסכום המינימלי במסלול הזה הוא ${f.min}`+(f!==FUNDS.brick&&amt>=50000?'. בסכום שהזנת אפשר להשקיע ב-Kappa Brick Capital.':'.');
 
   const total = fundValueAtYear(f, amt, f.years, doCompound);
   const annualProfit = amt*f.ret/100;
@@ -1173,15 +1281,14 @@ function calc(){
   const ch=document.getElementById('chart');ch.innerHTML='';
   for(let y=0;y<=f.years;y++){
     const val = fundValueAtYear(f, amt, y, doCompound);
-    const h=Math.max(8,(val/total)*90);
+    const h=total>0?Math.max(8,(val/total)*90):8;
     ch.appendChild(el(`<div class="bar" style="height:${h}px"><div class="bl">$${Math.round(val/1000)}K</div><div class="by">${y===0?'היום':'שנה '+y}</div></div>`));
   }
 }
 function askAboutFund(){
   const f=FUNDS[selFund];const amt=getAmount();
   track('calc_ask_captain',{fund:selFund,amount_bucket:amountBucket(amt)});
-  showScreen('chat');
-  submitQuestion(`אני שוקל להשקיע $${amt.toLocaleString('en-US')} במסלול ${f.name}. ספר לי עוד על המסלול הזה`,'calculator');
+  askFromLanding(amt?`אני שוקל להשקיע $${amt.toLocaleString('en-US')} במסלול ${f.name}. ספר לי עוד על המסלול הזה`:`ספר לי עוד על ${f.name}`,'calculator');
 }
 </script>
 
@@ -1217,8 +1324,8 @@ function askAboutFund(){
 
 <div class="gate-overlay" id="a11yOverlay" role="dialog" aria-modal="true" aria-labelledby="a11yTitle">
   <div class="gate-card" style="max-width:600px">
-    <div class="gate-head"><h3 id="a11yTitle">הצהרת נגישות ♿</h3><p>עודכן: אוגוסט 2026</p></div>
-    <div class="gate-body" style="max-height:65vh;overflow-y:auto;text-align:right;line-height:1.75;font-size:14px">
+    <div class="gate-head"><h3 id="a11yTitle">הצהרת נגישות ♿</h3><p>עודכן: דצמבר 2026</p></div>
+    <div class="gate-body" style="max-height:65vh;overflow-y:auto;text-align:right;line-height:1.75;font-size:0.875rem">
       <p>אנו רואים חשיבות בהנגשת השירות לכלל המשתמשים, לרבות אנשים עם מוגבלות, בהתאם לחוק שוויון זכויות לאנשים עם מוגבלות, התשנ"ח-1998 ולתקנות הנגישות.</p>
       <h4 style="margin:16px 0 6px;color:var(--teal-dark)">מה הונגש</h4>
       <ul style="padding-inline-start:20px">
