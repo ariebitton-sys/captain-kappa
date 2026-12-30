@@ -760,7 +760,7 @@ const FUNDS={
     kw:[/מולטי[\s\-־–]?סינגל/,/multi[\s\-]?single/i]},
   brick:{name:'Kappa Brick Capital',icon:'🏢',ret:13,years:5,risk:'בינונית',min:'$50,000',reinvest:true,fixed:false,cashYield:6.5,apprec:6.5,
     kw:[/בריק/,/brick/i,/מגוון אסטרטגיות/,/תיק השקעות מגוון/]},
-  flip:{name:'השקעות טווח קצר (פליפים)',icon:'🔨',ret:18,years:2,risk:'גבוהה',min:'$100,000',reinvest:false,fixed:false,
+  flip:{name:'השקעות טווח קצר (פליפים)',icon:'🔨',ret:18,years:2,risk:'גבוהה',min:'$100,000',reinvest:false,fixed:false,existingOnly:true,
     kw:[/פליפ/,/flip/i,/השבחה ומכירה/,/מסלול ההשבחה/,/השקעות? (?:ה|ל)?טווח (?:ה)?קצר/]},
   loan:{name:'הלוואות מגובות נדל"ן',icon:'🛡',ret:8,years:3,risk:'נמוכה',min:'$100,000',reinvest:false,fixed:true,
     kw:[/הלווא(?:ה|ות) ה?מגוב/,/מגוב\S* (?:ב|ה)?נדל/,/flat\s?8/i,/פל[או]?ט 8/]}
@@ -967,14 +967,14 @@ function fundCardHTML(key){
   const retLabel=f.fixed?`${f.ret}% <span style="font-size:0.6875rem;font-weight:600">(מובטחת)</span>`:`כ-${f.ret}%`;
   const note=f.reinvest
     ? '💡 ניתן לבחור להשקיע מחדש את התקבולים הרבעוניים וליהנות מריבית דריבית'
-    : (f.fixed ? '💡 תשואה קבועה ומובטחת מראש — לא משתערכת, ללא אפשרות ריבית דריבית' : '💡 מסלול חד-פעמי ללא תקבולים שוטפים להשקעה מחדש');
+    : (f.fixed ? '💡 הלוואה של המשקיע לקאפה, מגובה בהערה מדרגה ראשונה על נכס ששוויו גבוה מסכום ההלוואה. הריבית קבועה ואינה משתערכת' : '🔒 מסלול השמור למשקיעים קיימים של קאפה. המידע מוצג לידיעה בלבד');
   return `<div class="fund-card">
     <div class="fc-head"><span>${f.icon}</span> ${f.name}</div>
     <div class="fc-rows">
       <div class="fc-row"><span class="k">תשואה שנתית</span><span class="v gold">${retLabel}</span></div>
       <div class="fc-row"><span class="k">אופק השקעה</span><span class="v">${f.years} שנים</span></div>
       <div class="fc-row"><span class="k">רמת סיכון</span><span class="v">${f.risk}</span></div>
-      <div class="fc-row"><span class="k">השקעה מינימלית</span><span class="v">${f.min}</span></div>
+      <div class="fc-row"><span class="k">${f.existingOnly?'זמינות':'השקעה מינימלית'}</span><span class="v">${f.existingOnly?'למשקיעים קיימים':f.min}</span></div>
     </div>
     <div style="padding:0 18px 14px;font-size:0.7812rem;color:var(--gray);line-height:1.6">${note}</div>
     <button class="fc-btn" data-fund="${key}">שאל עוד על המסלול</button>
@@ -984,9 +984,9 @@ function compareTableHTML(keys){
   const rows=keys.map(k=>{const f=FUNDS[k];
     const retLabel=f.fixed?`<span class="gold">${f.ret}% (מובטחת)</span>`:`<span class="gold">כ-${f.ret}%</span>`;
     const reinvestLabel=f.reinvest?'✅ כן':'—';
-    return `<tr><td data-l="מסלול"><b>${f.icon} ${f.name}</b></td><td data-l="תשואה">${retLabel}</td><td data-l="אופק">${f.years} שנים</td><td data-l="סיכון">${f.risk}</td><td data-l="ריבית דריבית">${reinvestLabel}</td><td data-l="מינימום">${f.min}</td></tr>`;}).join('');
+    return `<tr><td data-l="מסלול"><b>${f.icon} ${f.name}</b></td><td data-l="תשואה שנתית">${retLabel}</td><td data-l="אופק">${f.years} שנים</td><td data-l="סיכון">${f.risk}</td><td data-l="ריבית דריבית">${reinvestLabel}</td><td data-l="מינימום">${f.existingOnly?'למשקיעים קיימים':f.min}</td></tr>`;}).join('');
   return `<div class="cmp-wrap"><table class="cmp">
-    <tr class="cmp-head"><th>מסלול</th><th>תשואה</th><th>אופק</th><th>סיכון</th><th>ריבית דריבית</th><th>מינימום</th></tr>${rows}</table></div>`;
+    <tr class="cmp-head"><th>מסלול</th><th>תשואה שנתית</th><th>אופק</th><th>סיכון</th><th>ריבית דריבית</th><th>מינימום</th></tr>${rows}</table></div>`;
 }
 function timelineHTML(){
   const steps=['שיחת היכרות והתאמת מסלול','חתימה על הסכמי השקעה','העברת כספי ההשקעה','הצטרפות רשמית כמשקיע','עדכונים ודיווחים רבעוניים'];
@@ -1012,7 +1012,7 @@ function addAgentAnswer(userQ,answer,liveNode,opt){
 
   let inner='';
   if(pick.table) inner+=compareTableHTML(pick.table);
-  else if(pick.card) inner+=`<div style="margin:14px 20px 0;font-size:0.75rem;font-weight:600;color:var(--gray)">📌 לדוגמה, כך נראית אפשרות השקעה:</div>`+fundCardHTML(pick.card);
+  else if(pick.card) inner+=`<div style="margin:14px 20px 0;font-size:0.75rem;font-weight:600;color:var(--gray)">${FUNDS[pick.card].existingOnly?'📌 פרטי המסלול, לידיעה:':'📌 לדוגמה, כך נראית אפשרות השקעה:'}</div>`+fundCardHTML(pick.card);
   if(!isFallback&&topic.timeline) inner+=timelineHTML();
   if(!isFallback&&topic.img) inner+=cityImgHTML();
 
@@ -1223,7 +1223,7 @@ function sendMessage(){
 let selFund='multi';
 function buildFundOpts(){
   const w=document.getElementById('fundOpts');w.innerHTML='';
-  for(const key in FUNDS){const f=FUNDS[key];
+  for(const key in FUNDS){const f=FUNDS[key];if(f.existingOnly)continue; /* not open to new investors, so nothing to calculate */
     const o=el(`<button type="button" class="fopt ${key===selFund?'sel':''}" data-k="${key}" aria-pressed="${key===selFund}">
       <span class="fo-icon">${f.icon}</span><span class="fo-name">${f.name}</span><span class="fo-ret">${f.fixed?'':'כ-'}${f.ret}%</span></button>`);
     o.onclick=()=>{selFund=key;buildFundOpts();calc();w.querySelector('.sel').focus();track('calc_fund_select',{fund:key});};
